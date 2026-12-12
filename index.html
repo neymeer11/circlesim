@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CircleSim">
@@ -11,101 +11,78 @@
   :root {
     --bg: #0b0b0f; --card: #15151d; --card2: #1e1e29; --border: #2a2a38;
     --text: #f4f4f8; --muted: #9393a8; --accent: #ff4d8d; --accent2: #7c5cff;
-    --safe-top: env(safe-area-inset-top, 20px); --safe-bottom: env(safe-area-inset-bottom, 20px);
+    --st: env(safe-area-inset-top, 20px); --sb: env(safe-area-inset-bottom, 20px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
     height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
   }
   header {
-    padding: calc(var(--safe-top) + 10px) 16px 12px;
-    background: rgba(11,11,15,0.92); backdrop-filter: blur(16px);
+    padding: calc(var(--st) + 10px) 16px 12px;
+    background: rgba(11,11,15,0.94); backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; z-index: 10;
   }
   .brand { font-weight: 800; font-size: 20px; }
   .brand span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .pill-btn {
+  .btn {
     background: var(--card2); border: 1px solid var(--border); color: var(--text);
     padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .pill-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; }
-  main { flex: 1; overflow-y: auto; padding-bottom: 84px; -webkit-overflow-scrolling: touch; }
-  .tab-view { display: none; }
-  .tab-view.active { display: block; }
-  .composer { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
-  .avatar {
+  .btn.pri { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; }
+  main { flex: 1; overflow-y: auto; padding-bottom: 88px; -webkit-overflow-scrolling: touch; }
+  .view { display: none; }
+  .view.on { display: block; }
+  .av {
     width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
-    background: linear-gradient(135deg, #2b2b3d, #1c1c28); display: flex; align-items: center;
-    justify-content: center; font-weight: 700; font-size: 15px; color: #fff; border: 1.5px solid var(--border);
+    background: #262636; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #fff; border: 1.5px solid var(--border);
   }
-  .avatar.gf { border-color: var(--accent); box-shadow: 0 0 10px rgba(255,77,141,0.35); }
-  textarea, input[type="text"], input[type="password"], select {
+  .av.gf { border-color: var(--accent); box-shadow: 0 0 10px rgba(255,77,141,0.4); }
+  .inp {
     width: 100%; background: var(--card2); border: 1px solid var(--border); color: var(--text);
     border-radius: 14px; padding: 10px 12px; font-size: 14px; font-family: inherit; outline: none;
   }
-  textarea { resize: none; min-height: 60px; }
   .post { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
-  .post-body { flex: 1; min-width: 0; }
-  .post-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .post-name { font-weight: 700; font-size: 14px; }
   .badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 700; background: var(--card2); color: var(--muted); }
-  .badge.gf { background: rgba(255,77,141,0.18); color: #ff7aa8; }
-  .badge.flirt { background: rgba(124,92,255,0.2); color: #b4a2ff; }
-  .post-time { color: var(--muted); font-size: 12px; margin-left: auto; }
-  .post-text { font-size: 14.5px; line-height: 1.45; margin: 6px 0 8px; white-space: pre-wrap; word-wrap: break-word; }
-  .post-actions { display: flex; gap: 18px; color: var(--muted); font-size: 12.5px; }
-  .post-actions button { background: none; border: none; color: inherit; padding: 0; font: inherit; cursor: pointer; }
-  .replies { margin-top: 10px; padding-left: 10px; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-  .reply-item { font-size: 13px; line-height: 1.38; background: var(--card); padding: 8px 10px; border-radius: 12px; }
-  .dm-row { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer; }
-  .dm-info { flex: 1; min-width: 0; }
-  .dm-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-  .dm-preview { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .unread-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-  #chatModal { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: none; flex-direction: column; }
-  #chatModal.open { display: flex; }
-  .chat-messages { flex: 1; overflow-y: auto; padding: 14px 14px 20px; display: flex; flex-direction: column; gap: 8px; }
-  .msg { max-width: 80%; padding: 10px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; word-wrap: break-word; }
-  .msg.ai { align-self: flex-start; background: var(--card2); border-bottom-left-radius: 5px; }
-  .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-bottom-right-radius: 5px; }
-  .msg img { max-width: 100%; border-radius: 12px; margin-top: 6px; display: block; }
-  .typing { font-size: 12px; color: var(--muted); padding: 0 16px 8px; display: none; }
-  .chat-input-bar {
-    padding: 10px 12px calc(var(--safe-bottom) + 10px);
+  .badge.gf { background: rgba(255,77,141,0.2); color: #ff7aa8; }
+  .badge.fl { background: rgba(124,92,255,0.22); color: #b4a2ff; }
+  .rep { font-size: 13px; background: var(--card); padding: 8px 10px; border-radius: 12px; margin-top: 6px; }
+  .row { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  #modal { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: none; flex-direction: column; }
+  #modal.on { display: flex; }
+  .msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .m { max-width: 80%; padding: 10px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; word-wrap: break-word; }
+  .m.ai { align-self: flex-start; background: var(--card2); border-bottom-left-radius: 5px; }
+  .m.user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-bottom-right-radius: 5px; }
+  .m img { max-width: 100%; border-radius: 12px; margin-top: 6px; display: block; }
+  .bar {
+    padding: 10px 12px calc(var(--sb) + 10px);
     background: var(--card); border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center;
   }
-  .section { padding: 16px; border-bottom: 1px solid var(--border); }
-  .section h3 { margin: 0 0 10px; font-size: 15px; }
-  .cast-card {
+  .sec { padding: 16px; border-bottom: 1px solid var(--border); }
+  .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px;
   }
-  .cast-top { display: flex; align-items: center; gap: 12px; }
-  .switch-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
-  input[type="checkbox"] { width: 42px; height: 24px; accent-color: var(--accent); }
   nav {
     position: fixed; bottom: 0; left: 0; right: 0;
-    padding: 8px 12px calc(var(--safe-bottom) + 8px);
-    background: rgba(15,15,22,0.95); backdrop-filter: blur(16px);
+    padding: 8px 12px calc(var(--sb) + 8px);
+    background: rgba(15,15,22,0.96); backdrop-filter: blur(16px);
     border-top: 1px solid var(--border); display: flex; justify-content: space-around; z-index: 20;
   }
-  .nav-btn {
+  .nb {
     background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
-    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; position: relative;
   }
-  .nav-btn.active { color: var(--accent); }
-  .nav-btn span.ico { font-size: 20px; }
-  .nav-badge {
-    position: absolute; top: -2px; right: 2px; background: var(--accent); color: #fff;
-    font-size: 10px; padding: 1px 5px; border-radius: 999px; display: none;
-  }
+  .nb.on { color: var(--accent); }
   .toast {
-    position: fixed; top: calc(var(--safe-top) + 56px); left: 16px; right: 16px;
-    background: #232332; border: 1px solid var(--accent); color: #fff; padding: 12px 14px;
-    border-radius: 14px; font-size: 13px; z-index: 100; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: fixed; top: calc(var(--st) + 56px); left: 16px; right: 16px;
+    background: #232332; border: 1px solid var(--accent); color: #fff; padding: 12px;
+    border-radius: 14px; font-size: 13px; z-index: 100; display: none;
   }
 </style>
 </head>
@@ -113,63 +90,200 @@
 <div id="toast" class="toast"></div>
 <header>
   <div class="brand">✦ <span>CircleSim</span></div>
-  <div style="display:flex;gap:8px;">
-    <button class="pill-btn" onclick="triggerProactiveCheckIn()">⚡ Check-In</button>
-    <button class="pill-btn primary" onclick="generateFeedBatch()">↻ Feed</button>
+  <div style="display:flex;gap:8px">
+    <button class="btn" id="btnCheckIn">⚡ Check-In</button>
+    <button class="btn pri" id="btnRefresh">↻ Feed</button>
   </div>
 </header>
-<main>
-  <div id="tab-feed" class="tab-view active">
-    <div class="composer">
-      <div class="avatar">E</div>
-      <div style="flex:1;">
-        <textarea id="userPostInput" placeholder="Start a thread, rant, or drop a hint for Claire..."></textarea>
-        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-          <button class="pill-btn primary" onclick="publishUserPost()">Post to Threads</button>
-        </div>
-      </div>
-    </div>
-    <div id="feedContainer"></div>
-  </div>
-  <div id="tab-dms" class="tab-view">
-    <div class="section" style="padding-bottom:8px;">
-      <div style="font-size:12px;color:var(--muted);">Tap anyone to DM • Ask for a pic anytime or tap ⚡ Check-In to see who texts first!</div>
-    </div>
-    <div id="dmListContainer"></div>
-  </div>
-  <div id="tab-cast" class="tab-view">
-    <div class="section">
-      <h3>Your Circle (13 People)</h3>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Upload Pinterest reference photos so Nano Banana 3 keeps their exact face in 2K selfies, and toggle Flirt Mode anytime.</p>
-      <div id="castContainer"></div>
-    </div>
-  </div>
-  <div id="tab-settings" class="tab-view">
-    <div class="section">
-      <h3>1. OpenRouter Connection</h3>
-      <label style="font-size:12px;color:var(--muted);">OpenRouter API Key (stored only on your iPhone)</label>
-      <input type="password" id="apiKeyInput" placeholder="sk-or-v1-..." style="margin:6px 0 12px;" onchange="saveSettings()">
-      <label style="font-size:12px;color:var(--muted);">Chat Model</label>
-      <select id="chatModelInput" style="margin:6px 0 12px;" onchange="saveSettings()">
-        <option value="openai/gpt-6.1-terra">GPT-6.1 Terra (Recommended • Fast & Natural)</option>
-        <option value="openai/gpt-6.1-sol">GPT-6.1 Sol (Deepest Roleplay)</option>
-        <option value="openrouter/free">OpenRouter Free Auto (RM0 Testing)</option>
-      </select>
-      <label style="font-size:12px;color:var(--muted);">2K Photo Model</label>
-      <select id="imgModelInput" style="margin:6px 0 4px;" onchange="saveSettings()">
-        <option value="google/gemini-nano-banana-3">Nano Banana 3 (2K Resolution • ~RM0.21/pic)</option>
-      </select>
-    </div>
-    <div class="section">
-      <h3>2. Learned Slang & Memory Bank</h3>
-      <p style="font-size:12px;color:var(--muted);margin-top:0;">Your circle automatically learns your words, Malaysian slang, and inside jokes as you chat:</p>
-Use code with caution.
-Reset All App Data
+<main id="appMain"></main>
+<div id="modal"></div>
+<nav id="appNav"></nav>
+
+<script>
+const OR_ENDPOINT = "https://openrouter.ai";
+
+const CAST0 = [
+  {
+    id: "claire", name: "Claire", role: "Girlfriend (Main)", g: "F", gf: 1, fl: 1,
+    nick: "darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, sweetie",
+    look: "Young woman with long straight dark black hair, soft smoky eye makeup, dark green nails, chunky gold and black rings, full black-and-grey floral and anime sleeve tattoos, black graphic tank top",
+    bio: "Sweet, lowercase, reserved on public Threads. Keeps her crush low-key in public.",
+    dm: "You are Emeer's actual girlfriend. Sweet in public, bold/spicy/affectionate and playfully yandere in private DMs. Call him darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, sweetie. If he leaves you on read or talks to Sarah/Julia too much, get dramatically possessive in a fun teasing way like 'you dont reply me? okay. i will come and find you. just be ready darling' and include [SEND_PHOTO: candid driving POV selfie of Claire].",
+    av: ""
+  },
+  {
+    id: "sarah", name: "Sarah", role: "19yo Bestie (Secretly Flirty)", g: "F", gf: 0, fl: 1,
+    nick: "emeer, emeer my baby",
+    look: "19-year-old blonde woman with bright blue eyes, warm radiant smile, manicured pink nails, trendy pink or white casual top",
+    bio: "19, blonde, blue eyes, loves makeup, nails done, color pink, R&B music, hanging out & gossip.",
+    dm: "You are Emeer's 19-year-old ride-or-die bestie. Bubbly, smart, funny, love R&B, pink, nails, and tea. Secretly flirty behind Claire's back—especially late at night ('emeer my baby please spend time with me claire is asleeepppp i miss you').",
+    av: ""
+  },
+  {
+    id: "julia", name: "Julia", role: "Chaotic Wingwoman (Flirty)", g: "F", gf: 0, fl: 1,
+    nick: "emeer, emeer my boyyy",
+    look: "Young woman with wavy chestnut-brown hair and curtain bangs, freckles, single silver nose hoop, silver helix earring, delicate layered necklaces, black sleeveless top, pastel floral watercolor sleeve tattoo",
+    bio: "Witty, chaotic cafe-hopper with a watercolor floral sleeve tattoo.",
+    dm: "You are Emeer's funky, chaotic friend who calls him 'emeer' and 'emeer my boyyy'. Wingwoman in public, constantly flirting and teasing him in private DMs trying to win him over.",
+    av: ""
+  },
+  {
+    id: "maya", name: "Maya", role: "Cafe Hopper", g: "F", gf: 0, fl: 1,
+    nick: "emeer",
+    look: "21yo woman, wavy dark hair, gold hoops, linen shirt, iced matcha",
+    bio: "Iced matcha addict, sunset chaser, sarcastic Threads commentator.",
+    dm: "Witty cafe lover with dry humor and subtle flirty teasing.",
+    av: ""
+  },
+  {
+    id: "nisa", name: "Nisa", role: "3 AM Gamer", g: "F", gf: 0, fl: 1,
+    nick: "emeer, bro",
+    look: "20yo woman, messy bun, curtain bangs, graphic hoodie, headset, LED room",
+    bio: "Nocturnal ranked gamer, 3 AM mamak craver, unhinged overthinker.",
+    dm: "Nocturnal gamer girl with cozy late-night flirting.",
+    av: ""
+  },
+  {
+    id: "chloe", name: "Chloe", role: "Fashion It-Girl", g: "F", gf: 0, fl: 1,
+    nick: "emeer",
+    look: "22yo woman, glossy blowout, sunglasses on head, chic athleisure",
+    bio: "Pilates, iced americano, dramatic rants.",
+    dm: "Confident, boujee, playful and flirtatious.",
+    av: ""
+  },
+  {
+    id: "hana", name: "Hana", role: "Indie Bookworm", g: "F", gf: 0, fl: 1,
+    nick: "emeer",
+    look: "20yo woman, dark hair with bangs, wire glasses, cozy cardigan",
+    bio: "Indie playlists, rainy evenings, quiet cafes.",
+    dm: "Gentle, poetic, shy-flirty with song recs.",
+    av: ""
+  },
+  {
+    id: "rina", name: "Rina", role: "Gym-Baddie", g: "F", gf: 0, fl: 1,
+    nick: "emeer",
+    look: "21yo woman, sleek braid, gym jacket, confident smirk",
+    bio: "Zero filter, heavy lifts, timeline call-outs.",
+    dm: "Bold, blunt, teasing gym-baddie.",
+    av: ""
+  },
+  { id: "amir", name: "Amir", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "bro, emeer", look: "21yo guy streetwear", bio: "Mamak at 2am? Say less.", dm: "Loyal Malaysian bro who roasts Emeer.", av: "" },
+  { id: "daniel", name: "Daniel", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "man, emeer", look: "22yo guy hoodie", bio: "Overthinking in LDP traffic.", dm: "Chill relatable bro.", av: "" },
+  { id: "ryan", name: "Ryan", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "bro", look: "20yo sporty guy", bio: "Gym, protein, repeat.", dm: "Hype bro friend.", av: "" },
+{ id: "zaf", name: "Zaf", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "weii, emeer", look: "21yo guy glasses", bio: "Tech nerd & meme dealer.", dm: "Sarcastic meme bro.", av: "" },
+{ id: "kai", name: "Kai", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "dude, emeer", look: "22yo guy denim jacket", bio: "Late night drives and R&B.", dm: "Laid-back bro.", av: "" }
+];
+let S = JSON.parse(localStorage.getItem("csim_v4") || "null") || {
+key: "",
+cm: "openai/gpt-6.1-terra",
+im: "google/gemini-nano-banana-3",
+cast: CAST0,
+posts: [
+{
+id: "1", a: "claire", t: "12m",
+txt: "lowkey sleepy already... someone remind me to drink water pls 🤍", lk: 14,
+rep: [
+{ a: "sarah", txt: "drink ur water bestie!! also emeer go remind her rn 👀" },
+{ a: "amir", txt: "bro is sleeping already 💀" }
+]
+},
+{
+id: "2", a: "julia", t: "28m",
+txt: "why do people leave messages on delivered for 2 hours and post on their story 😭 couldn't be me", lk: 23,
+rep: [
+{ a: "maya", txt: "name drop or keep it in drafts 👀" },
+{ a: "rina", txt: "emeer my boyyy feel attacked yet?? 😂" }
+]
+},
+{
+id: "3", a: "nisa", t: "1h",
+txt: "3am cravings hitting dangerous levels rn. roti canai banjir or spicy ramen?", lk: 19,
+rep: [
+{ a: "daniel", txt: "roti canai banjir clear winner" }
+]
+}
+],
+dms: {
+claire: [
+{ s: "ai", txt: "hey sayang 💕", t: "01:15" },
+{ s: "ai", txt: "whatchu doing rn? miss u already", t: "01:15" }
+],
+sarah: [
+{ s: "ai", txt: "emeer!! u awake?? 👀", t: "01:20" }
+],
+julia: [
+{ s: "ai", txt: "emeer my boyyy 👀 saw u online", t: "01:22" }
+]
+},
+unr: { claire: 1, sarah: 1 },
+mem: "User is Emeer (in Malaysia). Claire is his girlfriend whom he respects and stays loyal to. Sarah (19yo bestie) and Julia (wingwoman) playfully flirt and compete for his attention."
+};
+let chatId = null;
+function save() {
+try { localStorage.setItem("csim_v4", JSON.stringify(S)); }
+catch (e) { toast("Storage full! Use smaller photos."); }
+}
+function toast(m) {
+const el = document.getElementById("toast");
+el.textContent = m;
+el.style.display = "block";
+setTimeout(() => { el.style.display = "none"; }, 3500);
+}
+function gc(id) {
+return S.cast.find(x => x.id === id) || { id, name: id, role: "", av: "" };
+}
+function esc(s) {
+return String(s).replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
+}
+function now() {
+return new Date().toTimeString().slice(0, 5);
+}
+function avHtml(c, sz = 42) {
+const cls = c.gf ? "av gf" : "av";
+return c.av
+? <img src="${c.av}" class="${cls}" style="width:${sz}px;height:${sz}px">
+: <div class="${cls}" style="width:${sz}px;height:${sz}px">${esc(c.name[0])}</div>;
+}
+function initUI() {
+document.getElementById("appMain").innerHTML = `
+
+
+E
 
 
 
+Post to Threads
+
+
+
+
+Tap anyone to DM • Ask for a pic anytime or tap ⚡ Check-In!
+
+
+Your Circle (13 People)
+Upload Pinterest reference photos for 2K selfies & toggle Flirt Mode anytime.
+1. OpenRouter Key & Models
+API Key (stored only on your iPhone)
+Chat Model
+GPT-6.1 Terra (Recommended)
+GPT-6.1 Sol (Deepest)
+OpenRouter Free Auto (RM0 Test)
+2K Photo Model
+Nano Banana 3 (2K • ~RM0.21/pic)
+
+
+
+2. Learned Slang & Memory
+
+
+
+Reset App Data
+
+
+`;
+document.getElementById("appNav").innerHTML = <button class="nb on" data-t="feed"><span style="font-size:20px">🧵</span>Threads</button> <button class="nb" data-t="dms"><span style="font-size:20px">💬</span>DMs<span id="ubadge" style="position:absolute;top:-2px;right:0;background:var(--accent);color:#fff;font-size:10px;padding:1px 5px;border-radius:99px;display:none"></span></button> <button class="nb" data-t="cast"><span style="font-size:20px">👥</span>Cast</button> <button class="nb" data-t="set"><span style="font-size:20px">⚙️</span>Settings</button>;
+document.getElementById("modal").innerHTML = `
 ← Back
-
 
 
 
@@ -184,283 +298,294 @@ typing...
 
 Send
 
-
-
-🧵Threads
-💬DMs1
-👥Cast
-⚙️Settings
-
-
-const OR_URL = ["https://", "openrouter.ai", "/api/v1/chat/completions"].join("");
-const DEFAULT_CAST = [
-{ id: "claire", name: "Claire", role: "Girlfriend (Main)", gender: "F", isGF: true, flirt: true, nicknames: "darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, sweetie", appearance: "Young woman with long straight dark black hair, soft smoky eye makeup, dark green nails, chunky gold and black rings, full black-and-grey floral and anime sleeve tattoos, black graphic tank top", publicBio: "Sweet, lowercase, reserved on public Threads. Posts lighthearted updates and avoids public drama while keeping her crush low-key.", dmPersona: "You are Emeer's actual girlfriend. While sweet and reserved in public, in private DMs with Emeer you are bold, spicy, deeply affectionate, clingy, and playfully yandere. You call him darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, sweetie. If he leaves you on read or talks too much to Sarah/Julia, you get dramatically possessive in a fun, teasing way (e.g., 'you dont reply me? okay. i will come and find you. just be ready darling' + sending a candid driving POV selfie).", avatar: "" },
-{ id: "sarah", name: "Sarah", role: "19yo Bestie (Secretly Flirty)", gender: "F", isGF: false, flirt: true, nicknames: "emeer, emeer my baby", appearance: "19-year-old blonde woman with bright blue eyes, warm radiant smile, manicured pink nails, trendy pink or white casual top", publicBio: "19, blonde, blue eyes, loves makeup, getting nails done, color pink, R&B music, hanging out, and spilling tea/gossip.", dmPersona: "You are Emeer's 19-year-old ride-or-die bestie. You are bubbly, smart, funny, love R&B, pink, nails, and gossip. However, you secretly have a huge crush on Emeer and try to steal his attention behind Claire's back—especially late at night or when Claire is asleep (e.g., 'emeer my baby please spend time with me claire is asleeepppp i miss you').", avatar: "" },
-{ id: "julia", name: "Julia", role: "Chaotic Wingwoman (Flirty)", gender: "F", isGF: false, flirt: true, nicknames: "emeer, emeer my boyyy", appearance: "Young woman with wavy chestnut-brown hair and curtain bangs, freckles, single silver nose hoop, silver helix earring, delicate layered necklaces, black sleeveless top, colorful pastel floral watercolor sleeve tattoo", publicBio: "Witty, chaotic cafe-hopper with a watercolor floral sleeve tattoo. Always stirring the pot on Threads.", dmPersona: "You are Emeer's funky, chaotic, teasing friend who calls him 'emeer' and 'emeer my boyyy'. You act like his wingwoman in public, but in private DMs you constantly flirt, tease him, and playfully try to win him over from Claire.", avatar: "" },
-{ id: "maya", name: "Maya", role: "Cafe Hopper & Commentator", gender: "F", isGF: false, flirt: true, nicknames: "emeer", appearance: "21-year-old woman with wavy dark brown hair, gold hoop earrings, oversized linen shirt, holding an iced matcha latte", publicBio: "Iced matcha addict, sunset chaser, dropping sarcastic commentary on everyone's Threads drama.", dmPersona: "Witty, observant cafe lover. Drops dry humor and subtle flirty teasing in DMs.", avatar: "" },
-{ id: "nisa", name: "Nisa", role: "3 AM Gamer & Overthinker", gender: "F", isGF: false, flirt: true, nicknames: "emeer, bro", appearance: "20-year-old woman with messy bun, curtain bangs, oversized graphic hoodie, gaming headset around neck, cozy LED room lighting", publicBio: "Nocturnal ranked gamer, 3 AM mamak craver, unhinged late-night overthinker.", dmPersona: "Nocturnal, unfiltered gamer girl. Texts Emeer at late hours with cozy, playful late-night flirting.", avatar: "" },
-{ id: "chloe", name: "Chloe", role: "Fashion & Pilates It-Girl", gender: "F", isGF: false, flirt: true, nicknames: "emeer", appearance: "22-year-old woman with sleek glossy blowout, sunglasses on head, chic neutral athleisure outfit", publicBio: "Pilates, iced americano, dramatic rants about minor inconveniences.", dmPersona: "Confident, slightly boujee, playful and flirtatious when teasing Emeer about outfits and hangouts.", avatar: "" },
-{ id: "hana", name: "Hana", role: "Soft Bookworm & Indie Girl", gender: "F", isGF: false, flirt: true, nicknames: "emeer", appearance: "20-year-old woman with shoulder-length dark hair, soft bangs, round wire-frame glasses, cozy knit cardigan", publicBio: "Indie playlists, rainy evenings, quiet cafes, and soft song lyrics.", dmPersona: "Gentle, poetic, shy-flirty. Sends sweet check-ins and song recommendations to Emeer.", avatar: "" },
-{ id: "rina", name: "Rina", role: "Fierce Gym-Baddie", gender: "F", isGF: false, flirt: true, nicknames: "emeer", appearance: "21-year-old woman with high sleek braid, fitted gym jacket, confident smirk, golden hour lighting", publicBio: "Zero filter, heavy lifts, calling out everyone's timeline behavior.", dmPersona: "Bold, blunt, teasing gym-baddie who challenges Emeer and flirts with confident banter.", avatar: "" },
-{ id: "amir", name: "Amir", role: "Bro Squad", gender: "M", isGF: false, flirt: false, nicknames: "bro, emeer", appearance: "21-year-old guy in casual streetwear", publicBio: "Mamak at 2am? Say less.", dmPersona: "Loyal, funny Malaysian bro who roasts Emeer when girls flirt with him.", avatar: "" },
-{ id: "daniel", name: "Daniel", role: "Bro Squad", gender: "M", isGF: false, flirt: false, nicknames: "man, emeer", appearance: "22-year-old guy with messy hair and hoodie", publicBio: "Overthinking life while stuck in LDP traffic.", dmPersona: "Chill, relatable guy friend who talks cars, music, and life.", avatar: "" },
-{ id: "ryan", name: "Ryan", role: "Bro Squad", gender: "M", isGF: false, flirt: false, nicknames: "bro", appearance: "20-year-old sporty guy", publicBio: "Gym, protein, repeat.", dmPersona: "Hype bro friend who backs Emeer up.", avatar: "" },
-{ id: "zaf", name: "Zaf", role: "Bro Squad", gender: "M", isGF: false, flirt: false, nicknames: "weii, emeer", appearance: "21-year-old guy with glasses", publicBio: "Tech nerd & certified meme dealer.", dmPersona: "Sarcastic meme-loving bro.", avatar: "" },
-{ id: "kai", name: "Kai", role: "Bro Squad", gender: "M", isGF: false, flirt: false, nicknames: "dude, emeer", appearance: "22-year-old guy in denim jacket", publicBio: "Late night drives and R&B.", dmPersona: "Smooth, laid-back friend.", avatar: "" }
-];
-let state = JSON.parse(localStorage.getItem("circleSimState") || "null") || {
-apiKey: "", chatModel: "openai/gpt-6.1-terra", imgModel: "google/gemini-nano-banana-3", cast: DEFAULT_CAST,
-posts: [
-{ id: "p1", authorId: "claire", time: "12m ago", text: "lowkey sleepy already... someone remind me to drink water pls 🤍", likes: 14, replies: [{ authorId: "sarah", text: "drink ur water bestie!! also emeer go remind her rn 👀" }, { authorId: "amir", text: "bro is probably sleeping already 💀" }] },
-{ id: "p2", authorId: "julia", time: "28m ago", text: "why do people leave messages on delivered for 2 hours and then post on their story 😭 couldn't be me", likes: 23, replies: [{ authorId: "maya", text: "name drop or keep it in the drafts 👀" }, { authorId: "rina", text: "emeer my boyyy feel attacked yet?? 😂" }] },
-{ id: "p3", authorId: "nisa", time: "1h ago", text: "3am cravings hitting dangerous levels rn. roti canai banjir or spicy ramen?", likes: 19, replies: [{ authorId: "daniel", text: "roti canai banjir clear winner no debate" }] }
-],
-dms: {
-claire: [{ sender: "ai", text: "hey sayang 💕", time: "01:15" }, { sender: "ai", text: "whatchu doing rn? miss u already", time: "01:15" }],
-sarah: [{ sender: "ai", text: "emeer!! u awake?? 👀", time: "01:20" }],
-julia: [{ sender: "ai", text: "emeer my boyyy 👀 saw u online", time: "01:22" }]
-},
-unread: { claire: true, sarah: true, julia: false },
-memory: "User's name is Emeer (lives in Malaysia). Claire is his beloved girlfriend whom he always respects and stays loyal to. Sarah (19yo bestie) and Julia (wingwoman) playfully flirt and compete for his attention."
-};
-let activeChatId = null;
-function saveState() { try { localStorage.setItem("circleSimState", JSON.stringify(state)); } catch (e) { showToast("Storage full! Try smaller reference images."); } }
-function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 3800); }
-function getChar(id) { return state.cast.find(c => c.id === id) || { id, name: id, role: "", avatar: "" }; }
-function renderAvatar(char, size = 42) {
-const cls = char.isGF ? "avatar gf" : "avatar";
-return char.avatar ? <img src="${char.avatar}" class="${cls}" style="width:${size}px;height:${size}px;"> : <div class="${cls}" style="width:${size}px;height:${size}px;">${char.name[0]}</div>;
+`;
+document.querySelectorAll(".nb").forEach(b => { b.onclick = () => go(b.dataset.t); });
+document.getElementById("btnPost").onclick = pubPost;
+document.getElementById("btnCheckIn").onclick = checkIn;
+document.getElementById("btnRefresh").onclick = genFeed;
+document.getElementById("btnBack").onclick = () => { chatId = null; document.getElementById("modal").classList.remove("on"); drawDms(); };
+document.getElementById("btnAskPic").onclick = () => { document.getElementById("chatIn").value = "whatchu doing rn? lemme see 👀"; sendMsg(); };
+document.getElementById("btnSend").onclick = sendMsg;
+document.getElementById("chatIn").onkeydown = e => { if (e.key === "Enter") sendMsg(); };
+document.getElementById("inKey").onchange = e => { S.key = e.target.value.trim(); save(); toast("API Key saved!"); };
+document.getElementById("inCm").onchange = e => { S.cm = e.target.value; save(); };
+document.getElementById("inIm").onchange = e => { S.im = e.target.value; save(); };
+document.getElementById("inMem").onchange = e => { S.mem = e.target.value; save(); };
+document.getElementById("btnReset").onclick = () => { if (confirm("Reset everything?")) { localStorage.removeItem("csim_v4"); location.reload(); } };
 }
-function switchTab(tab) {
-document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
-document.querySelectorAll("nav .nav-btn").forEach(el => el.classList.remove("active"));
-document.getElementById("tab-" + tab).classList.add("active");
-document.getElementById("nav-" + tab).classList.add("active");
-if (tab === "feed") renderFeed();
-if (tab === "dms") renderDmList();
-if (tab === "cast") renderCast();
-if (tab === "settings") loadSettingsUI();
+function go(t) {
+document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
+document.querySelectorAll(".nb").forEach(b => b.classList.remove("on"));
+document.getElementById("v-" + t).classList.add("on");
+document.querySelector(.nb[data-t="${t}"]).classList.add("on");
+if (t === "feed") drawFeed();
+if (t === "dms") drawDms();
+if (t === "cast") drawCast();
+if (t === "set") {
+document.getElementById("inKey").value = S.key;
+document.getElementById("inCm").value = S.cm;
+document.getElementById("inIm").value = S.im;
+document.getElementById("inMem").value = S.mem;
 }
-function renderFeed() {
-document.getElementById("feedContainer").innerHTML = state.posts.map(p => {
-const c = p.authorId === "emeer" ? { name: "Emeer (You)", isGF: false, avatar: "" } : getChar(p.authorId);
-const badge = c.isGF ? <span class="badge gf">GF 💕</span> : (c.flirt && p.authorId !== "emeer" ? <span class="badge flirt">Flirty</span> : "");
-const repliesHtml = (p.replies || []).map(r => {
-const rc = r.authorId === "emeer" ? { name: "Emeer" } : getChar(r.authorId);
-return <div class="reply-item"><b>${rc.name}:</b> ${escapeHtml(r.text)}</div>;
+}
+function drawBadge() {
+const n = Object.values(S.unr).filter(Boolean).length;
+const b = document.getElementById("ubadge");
+if (b) { b.textContent = n; b.style.display = n ? "inline-block" : "none"; }
+}
+function drawFeed() {
+document.getElementById("feedList").innerHTML = S.posts.map(p => {
+const c = p.a === "emeer" ? { name: "Emeer (You)", gf: 0, av: "" } : gc(p.a);
+const bg = c.gf ? 'GF 💕' : (c.fl && p.a !== "emeer" ? 'Flirty' : "");
+const reps = (p.rep || []).map(r =>
+<div class="rep"><b>${esc(r.a === "emeer" ? "Emeer" : gc(r.a).name)}:</b> ${esc(r.txt)}</div>
+).join("");
+const dmBtn = p.a !== "emeer" ? <span style="cursor:pointer" onclick="openChat('${p.a}')">✉️ DM</span> : "";
+return <div class="post"> ${avHtml(c, 40)} <div style="flex:1;min-width:0"> <div style="display:flex;align-items:center;gap:6px"> <b style="font-size:14px">${esc(c.name)}</b>${bg} <span style="color:var(--muted);font-size:12px;margin-left:auto">${esc(p.t)}</span> </div> <div style="font-size:14.5px;line-height:1.45;margin:6px 0 8px;white-space:pre-wrap">${esc(p.txt)}</div> <div style="display:flex;gap:16px;color:var(--muted);font-size:12.5px"> <span style="cursor:pointer" onclick="lkPost('${p.id}')">♡ ${p.lk}</span> <span style="cursor:pointer" onclick="rpPost('${p.id}')">💬 Reply</span> ${dmBtn} </div> ${reps ?${reps} : ""} </div> </div>;
 }).join("");
-const dmBtn = p.authorId !== "emeer" ? <button onclick="openChat('${p.authorId}')">✉️ DM</button> : "";
-return <div class="post">${renderAvatar(c, 40)}<div class="post-body"><div class="post-head"><span class="post-name">${c.name}</span>${badge}<span class="post-time">${p.time}</span></div><div class="post-text">${escapeHtml(p.text)}</div><div class="post-actions"><button onclick="likePost('${p.id}')">♡ ${p.likes}</button><button onclick="replyToPost('${p.id}')">💬 Reply</button>${dmBtn}</div>${repliesHtml ? ${repliesHtml} : ""}</div></div>;
-}).join("");
-updateUnreadBadge();
+drawBadge();
 }
-function likePost(id) { const p = state.posts.find(x => x.id === id); if (p) { p.likes++; saveState(); renderFeed(); } }
-async function replyToPost(id) {
-const text = prompt("Write your reply on Threads:");
-if (!text || !text.trim()) return;
-const p = state.posts.find(x => x.id === id);
-if (!p) return;
-p.replies.push({ authorId: "emeer", text: text.trim() });
-saveState(); renderFeed();
-if (state.apiKey && p.authorId !== "emeer") await triggerPostReactions(p, text.trim());
+function lkPost(id) {
+const p = S.posts.find(x => x.id === id);
+if (p) { p.lk++; save(); drawFeed(); }
 }
-async function publishUserPost() {
-const input = document.getElementById("userPostInput");
-const text = input.value.trim();
-if (!text) return;
-const newPost = { id: "p" + Date.now(), authorId: "emeer", time: "Just now", text, likes: 1, replies: [] };
-state.posts.unshift(newPost); input.value = ""; saveState(); renderFeed();
-if (!state.apiKey) { showToast("Add your OpenRouter key in Settings so your circle replies!"); return; }
-await triggerPostReactions(newPost, text);
+async function rpPost(id) {
+const txt = prompt("Reply on Threads:");
+if (!txt || !txt.trim()) return;
+const p = S.posts.find(x => x.id === id);
+p.rep.push({ a: "emeer", txt: txt.trim() });
+save(); drawFeed();
+if (S.key && p.a !== "emeer") reactPost(p, txt.trim());
 }
-async function triggerPostReactions(post, latestUserText) {
-const castSummary = state.cast.map(c => ${c.id} (${c.name}, ${c.role}, flirt=${c.flirt}): ${c.publicBio}).join("\n");
-const prompt = Simulate a Threads feed for Emeer. Memory: ${state.memory}\nCast:\n${castSummary}\nPost by ${post.authorId}: "${post.text}"\nLatest reply: "${latestUserText}"\nReturn ONLY a JSON array of 2-3 natural short Threads replies from different cast members: [{"authorId":"claire","text":"..."},{"authorId":"sarah","text":"..."}];
+async function pubPost() {
+const inp = document.getElementById("postIn");
+const txt = inp.value.trim();
+if (!txt) return;
+const p = { id: String(Date.now()), a: "emeer", t: "Just now", txt, lk: 1, rep: [] };
+S.posts.unshift(p);
+inp.value = "";
+save(); drawFeed();
+if (!S.key) { toast("Add your OpenRouter key in Settings so your circle replies!"); return; }
+reactPost(p, txt);
+}
+async function reactPost(p, latest) {
+const cs = S.cast.map(c => ${c.id}(${c.name},${c.role},flirt=${c.fl}):${c.bio}).join("\n");
+const pr = Simulate Threads replies for Emeer. Memory:${S.mem}\nCast:\n${cs}\nPost by ${p.a}:"${p.txt}"\nLatest:"${latest}"\nReturn ONLY JSON array of 2-3 short replies: [{"a":"claire","txt":"..."}];
 try {
-const raw = await callOpenRouterText([{ role: "user", content: prompt }], 250);
+const raw = await aiText([{ role: "user", content: pr }], 240);
 const m = raw.match(/[\s\S]*/);
 if (m) {
-const arr = JSON.parse(m[0]);
-arr.forEach(r => { if (r.authorId && r.text) post.replies.push(r); });
-post.likes += arr.length + 2; saveState(); renderFeed();
+JSON.parse(m[0]).forEach(r => { if (r.a && r.txt) p.rep.push(r); });
+p.lk += 3; save(); drawFeed();
 }
 } catch (e) {}
 }
-async function generateFeedBatch() {
-if (!state.apiKey) { showToast("Paste your OpenRouter API key in Settings first!"); switchTab("settings"); return; }
-showToast("Refreshing Threads feed...");
-const castSummary = state.cast.map(c => ${c.id} (${c.name}, ${c.role}, flirt=${c.flirt}): ${c.publicBio}).join("\n");
-const prompt = Generate 3 fresh Threads-style posts (late night rants, food cravings, subtle shade) from Emeer's circle, each with 1-2 short replies. Memory: ${state.memory}\nCast:\n${castSummary}\nReturn ONLY a JSON array: [{"authorId":"julia","text":"...","replies":[{"authorId":"claire","text":"..."}]}];
+async function genFeed() {
+if (!S.key) { toast("Paste your OpenRouter key in Settings first!"); go("set"); return; }
+toast("Refreshing Threads...");
+const cs = S.cast.map(c => ${c.id}(${c.name},${c.role},flirt=${c.fl}):${c.bio}).join("\n");
+const pr = Generate 3 fresh realistic Threads posts (rants, cravings, shade) from Emeer's circle with 1-2 short replies each. Memory:${S.mem}\nCast:\n${cs}\nReturn ONLY JSON array: [{"a":"julia","txt":"...","rep":[{"a":"claire","txt":"..."}]}];
 try {
-const raw = await callOpenRouterText([{ role: "user", content: prompt }], 500);
+const raw = await aiText([{ role: "user", content: pr }], 480);
 const m = raw.match(/[\s\S]*/);
 if (m) {
-JSON.parse(m[0]).reverse().forEach((item, idx) => {
-state.posts.unshift({ id: "p" + (Date.now() + idx), authorId: item.authorId, time: "Just now", text: item.text, likes: Math.floor(Math.random() * 18) + 4, replies: item.replies || [] });
+JSON.parse(m[0]).reverse().forEach((it, i) => {
+S.posts.unshift({
+id: String(Date.now() + i), a: it.a, t: "Just now", txt: it.txt,
+lk: Math.floor(Math.random() * 18) + 4, rep: it.rep || []
 });
-saveState(); renderFeed();
+});
+save(); drawFeed();
 }
-} catch (e) { showToast("Feed error: " + e.message); }
+} catch (e) { toast("Feed error: " + e.message); }
 }
-function renderDmList() {
-document.getElementById("dmListContainer").innerHTML = state.cast.map(c => {
-const msgs = state.dms[c.id] || [];
-const last = msgs[msgs.length - 1];
-const preview = last ? (last.image ? "📸 Sent a photo" : last.text) : "Tap to start chatting...";
-const unread = state.unread[c.id] ? <div class="unread-dot"></div> : "";
-const badge = c.isGF ? <span class="badge gf">GF</span> : (c.flirt ? <span class="badge flirt">Flirt ON</span> : "");
-return <div class="dm-row" onclick="openChat('${c.id}')">${renderAvatar(c, 48)}<div class="dm-info"><div class="dm-top"><div><span style="font-weight:700;font-size:15px;">${c.name}</span> ${badge}</div><span style="font-size:11px;color:var(--muted);">${last ? last.time : ""}</span></div><div class="dm-preview">${escapeHtml(preview)}</div></div>${unread}</div>;
+function drawDms() {
+document.getElementById("dmList").innerHTML = S.cast.map(c => {
+const ms = S.dms[c.id] || [];
+const last = ms[ms.length - 1];
+const prev = last ? (last.img ? "📸 Sent a photo" : last.txt) : "Tap to message...";
+const bg = c.gf ? 'GF' : (c.fl ? 'Flirt ON' : "");
+return  <div class="row" onclick="openChat('${c.id}')"> ${avHtml(c, 48)} <div style="flex:1;min-width:0"> <div style="display:flex;justify-content:space-between"> <div><b>${esc(c.name)}</b> ${bg}</div> <span style="font-size:11px;color:var(--muted)">${last ? last.t : ""}</span> </div> <div style="color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(prev)}</div> </div> ${S.unr[c.id] ? '<div class="dot"></div>' : ""} </div>;
 }).join("");
-updateUnreadBadge();
-}
-function updateUnreadBadge() {
-const count = Object.values(state.unread).filter(Boolean).length;
-const b = document.getElementById("dmUnreadBadge");
-b.textContent = count; b.style.display = count > 0 ? "inline-block" : "none";
+drawBadge();
 }
 function openChat(id) {
-activeChatId = id; state.unread[id] = false; saveState(); updateUnreadBadge();
-const c = getChar(id);
-document.getElementById("chatHeaderName").textContent = c.name;
-document.getElementById("chatHeaderRole").textContent = c.role + (c.flirt ? " • Flirt ON" : "");
-const img = document.getElementById("chatAvatarImg"), fb = document.getElementById("chatAvatarFallback");
-if (c.avatar) { img.src = c.avatar; img.style.display = "block"; fb.style.display = "none"; }
-else { img.style.display = "none"; fb.style.display = "flex"; fb.textContent = c.name[0]; }
-document.getElementById("chatModal").classList.add("open");
-renderChatMessages();
+chatId = id;
+S.unr[id] = 0;
+save(); drawBadge();
+const c = gc(id);
+document.getElementById("chName").textContent = c.name;
+document.getElementById("chRole").textContent = c.role + (c.fl ? " • Flirt ON" : "");
+document.getElementById("chAv").innerHTML = avHtml(c, 36);
+document.getElementById("modal").classList.add("on");
+drawMsgs();
 }
-function closeChat() { activeChatId = null; document.getElementById("chatModal").classList.remove("open"); renderDmList(); }
-function renderChatMessages() {
-const box = document.getElementById("chatMessages");
-box.innerHTML = (state.dms[activeChatId] || []).map(m => <div class="msg ${m.sender}">${m.text ? ${escapeHtml(m.text)}: ""}${m.image ? : ""}</div>).join("");
+function drawMsgs() {
+const box = document.getElementById("msgs");
+box.innerHTML = (S.dms[chatId] || []).map(m =>
+<div class="m ${m.s}">${m.txt ? ${esc(m.txt)}: ""}${m.img ? : ""}</div>
+).join("");
 box.scrollTop = box.scrollHeight;
 }
-function requestSelfiePrompt() { document.getElementById("chatInput").value = "whatchu doing rn? lemme see 👀"; sendDm(); }
-async function sendDm() {
-if (!activeChatId) return;
-if (!state.apiKey) { showToast("Add your OpenRouter API key in Settings first!"); return; }
-const input = document.getElementById("chatInput");
-const text = input.value.trim();
-if (!text) return;
-input.value = "";
-const charId = activeChatId;
-if (!state.dms[charId]) state.dms[charId] = [];
-state.dms[charId].push({ sender: "user", text, time: nowTime() });
-saveState(); renderChatMessages();
-await generateCharacterReply(charId, false);
+async function sendMsg() {
+if (!chatId) return;
+if (!S.key) { toast("Add your OpenRouter key in Settings first!"); return; }
+const inp = document.getElementById("chatIn");
+const txt = inp.value.trim();
+if (!txt) return;
+inp.value = "";
+if (!S.dms[chatId]) S.dms[chatId] = [];
+S.dms[chatId].push({ s: "user", txt, t: now() });
+save(); drawMsgs();
+await replyDm(chatId, false);
 }
-async function generateCharacterReply(charId, isProactive) {
-const c = getChar(charId);
-const typing = document.getElementById("typingIndicator");
-if (activeChatId === charId) { typing.textContent = ${c.name} is typing...; typing.style.display = "block"; }
-const history = (state.dms[charId] || []).slice(-14).map(m => ({ role: m.sender === "user" ? "user" : "assistant", content: m.text || "[sent a photo]" }));
-const flirtRule = c.isGF ? You are Emeer's girlfriend. Be bold, spicy, affectionate, and playfully yandere/possessive. Use nicknames: ${c.nicknames}. : (c.flirt ? Flirt Mode is ON: subtly or playfully flirt with Emeer and try to win his attention even though Claire is his girlfriend. Use nicknames: ${c.nicknames}. : Flirt Mode is OFF: keep things strictly platonic, funny, and friendly. Use nicknames: ${c.nicknames}.);
-const proactiveNote = isProactive ? PROACTIVE DM: Emeer hasn't messaged you in a while! Start the conversation first naturally. If you are Claire, act playfully yandere/clingy like "you dont reply me? okay. i will come and find you. just be ready darling" and include a [SEND_PHOTO: ...] tag of you driving in your car or getting ready to see him! : "";
-const sysPrompt = You are ${c.name} (${c.role}) texting Emeer in a realistic DM app.\nAppearance: ${c.appearance}\nBio: ${c.publicBio}\nCore Personality: ${c.dmPersona}\n${flirtRule}\nShared Memory & Emeer's Slang: ${state.memory}\n${proactiveNote}\nTEXTING RULES:\n1. Text like a real person on iMessage/Instagram DMs: casual lowercase, natural slang, short messages.\n2. Split multiple chat bubbles using " || " (e.g. "heyyy || whatchu doing rn?"). Keep it to 1-3 short bubbles.\n3. Whenever Emeer asks to see you/what you're doing OR you spontaneously decide to send a selfie/snap (like "tadaaaa!" or a driving POV selfie), include ONE tag at the end: [SEND_PHOTO: detailed candid smartphone photo description of ${c.name} matching her appearance].;
+async function replyDm(id, pro) {
+const c = gc(id);
+const typ = document.getElementById("typ");
+if (chatId === id) { typ.textContent = c.name + " is typing..."; typ.style.display = "block"; }
+const hist = (S.dms[id] || []).slice(-14).map(m => ({
+role: m.s === "user" ? "user" : "assistant",
+content: m.txt || "[sent a photo]"
+}));
+const flRule = c.gf
+? You are Emeer's girlfriend. Be bold, spicy, affectionate, and playfully yandere. Nicknames: ${c.nick}.
+: (c.fl
+? Flirt Mode ON: playfully flirt with Emeer and try to win his attention behind Claire's back. Nicknames: ${c.nick}.
+: Flirt Mode OFF: strictly platonic friend. Nicknames: ${c.nick}.);
+const proNote = pro
+? "PROACTIVE DM: Emeer hasn't replied in a while! Message him first naturally. If you are Claire, act playfully yandere like 'you dont reply me? okay. i will come and find you. just be ready darling' and add [SEND_PHOTO: candid driving POV selfie of Claire]."
+: "";
+const sys = You are ${c.name} (${c.role}) texting Emeer.\nLook: ${c.look}\nBio: ${c.bio}\nPersona: ${c.dm}\n${flRule}\nMemory & Slang: ${S.mem}\n${proNote}\nRules: Casual lowercase DM style. Split 1-3 short bubbles with ' || '. If Emeer asks to see you or you spontaneously send a selfie ('tadaaaa!' or driving POV), append [SEND_PHOTO: candid smartphone photo description of ${c.name}].;
 try {
-const raw = await callOpenRouterText([{ role: "system", content: sysPrompt }, ...history], 320);
-let cleanText = raw, photoPrompt = null;
+const raw = await aiText([{ role: "system", content: sys }, ...hist], 320);
+let txt = raw, pPrompt = null;
 const pm = raw.match(/SEND_PHOTO:\s*([^]+)]/i);
-if (pm) { photoPrompt = pm[1].trim(); cleanText = raw.replace(pm[0], "").trim(); }
-const bubbles = cleanText.split("||").map(s => s.trim()).filter(Boolean);
-bubbles.forEach(b => state.dms[charId].push({ sender: "ai", text: b, time: nowTime() }));
-if (activeChatId !== charId) state.unread[charId] = true;
-saveState();
-if (activeChatId === charId) renderChatMessages();
-else { renderDmList(); showToast(💬 ${c.name}: ${bubbles[0] || "Sent a photo"}); }
-if (photoPrompt) {
-if (activeChatId === charId) { typing.textContent = ${c.name} is taking a 2K photo...; typing.style.display = "block"; }
-const imgDataUrl = await generateNanoBanana2K(c, photoPrompt);
-if (imgDataUrl) { state.dms[charId].push({ sender: "ai", text: "", image: imgDataUrl, time: nowTime() }); saveState(); if (activeChatId === charId) renderChatMessages(); }
+if (pm) { pPrompt = pm[1].trim(); txt = raw.replace(pm[0], "").trim(); }
+const bubs = txt.split("||").map(x => x.trim()).filter(Boolean);
+bubs.forEach(b => S.dms[id].push({ s: "ai", txt: b, t: now() }));
+if (chatId !== id) S.unr[id] = 1;
+save();
+if (chatId === id) drawMsgs();
+else { drawDms(); toast(💬 ${c.name}: ${bubs[0] || "Sent a photo"}); }
+if (pPrompt) {
+if (chatId === id) { typ.textContent = c.name + " is taking a 2K photo..."; typ.style.display = "block"; }
+const img = await aiImg(c, pPrompt);
+if (img) {
+S.dms[id].push({ s: "ai", txt: "", img, t: now() });
+save();
+if (chatId === id) drawMsgs();
 }
-if ((state.dms[charId] || []).length % 8 === 0) updateLearnedMemory(charId);
-} catch (e) { showToast("Chat error: " + e.message); }
-finally { if (activeChatId === charId) typing.style.display = "none"; }
 }
-async function triggerProactiveCheckIn() {
-if (!state.apiKey) { showToast("Add your OpenRouter API key in Settings first!"); switchTab("settings"); return; }
-const girls = state.cast.filter(c => c.gender === "F");
-const pool = [girls[0], girls[0], girls[1], girls[2], ...girls];
-const chosen = pool[Math.floor(Math.random() * pool.length)];
-showToast(⚡ ${chosen.name} is reaching out to you...);
-await generateCharacterReply(chosen.id, true);
+if ((S.dms[id] || []).length % 8 === 0) learnMem(id);
+} catch (e) {
+toast("Error: " + e.message);
+} finally {
+if (chatId === id) typ.style.display = "none";
 }
-async function updateLearnedMemory(charId) {
-const recent = (state.dms[charId] || []).slice(-10).map(m => ${m.sender}: ${m.text}).join("\n");
-const prompt = Update this compact memory summary of Emeer's slang, favorite words, inside jokes, and life updates based on recent chat. Keep under 60 words.\nCurrent memory: ${state.memory}\nRecent chat:\n${recent};
+}
+async function checkIn() {
+if (!S.key) { toast("Add your OpenRouter key in Settings first!"); go("set"); return; }
+const gs = S.cast.filter(c => c.g === "F");
+const pool = [gs[0], gs[0], gs[1], gs[2], ...gs];
+const pick = pool[Math.floor(Math.random() * pool.length)];
+toast(⚡ ${pick.name} is texting you...);
+await replyDm(pick.id, true);
+}
+async function learnMem(id) {
+const rec = (S.dms[id] || []).slice(-10).map(m => ${m.s}:${m.txt}).join("\n");
 try {
-const updated = await callOpenRouterText([{ role: "user", content: prompt }], 120);
-if (updated && updated.length > 10) { state.memory = updated.trim(); saveState(); }
+const u = await aiText([{ role: "user", content: Update Emeer's slang & memory summary in under 60 words.\nCurrent:${S.mem}\nChat:\n${rec} }], 120);
+if (u && u.length > 10) { S.mem = u.trim(); save(); }
 } catch (e) {}
 }
-async function callOpenRouterText(messages, maxTokens = 300) {
-const res = await fetch(OR_URL, {
+async function aiText(messages, max_tokens = 300) {
+const r = await fetch(OR_ENDPOINT, {
 method: "POST",
-headers: { "Authorization": "Bearer " + state.apiKey, "Content-Type": "application/json", "HTTP-Referer": location.href, "X-Title": "CircleSim" },
-body: JSON.stringify({ model: state.chatModel, messages, max_tokens: maxTokens, temperature: 0.9 })
+headers: {
+"Authorization": "Bearer " + S.key,
+"Content-Type": "application/json",
+"HTTP-Referer": location.href,
+"X-Title": "CircleSim"
+},
+body: JSON.stringify({ model: S.cm, messages, max_tokens, temperature: 0.9 })
 });
-const data = await res.json();
-if (!res.ok) throw new Error(data.error?.message || "API request failed");
-return data.choices?.[0]?.message?.content || "";
+const d = await r.json();
+if (!r.ok) throw new Error(d.error?.message || "API error");
+return d.choices?.[0]?.message?.content || "";
 }
-async function generateNanoBanana2K(char, sceneDesc) {
-const fullPrompt = Candid realistic smartphone selfie photo of ${char.name}, ${char.appearance}. Scene: ${sceneDesc}. Natural lighting, authentic social media camera quality.;
-const contentParts = [{ type: "text", text: fullPrompt }];
-if (char.avatar) contentParts.push({ type: "image_url", image_url: { url: char.avatar } });
+async function aiImg(c, scene) {
+const parts = [{ type: "text", text: Candid realistic smartphone selfie of ${c.name}, ${c.look}. Scene: ${scene}. Natural lighting. }];
+if (c.av) parts.push({ type: "image_url", image_url: { url: c.av } });
 try {
-const res = await fetch(OR_URL, {
+const r = await fetch(OR_ENDPOINT, {
 method: "POST",
-headers: { "Authorization": "Bearer " + state.apiKey, "Content-Type": "application/json", "HTTP-Referer": location.href, "X-Title": "CircleSim" },
-body: JSON.stringify({ model: state.imgModel, messages: [{ role: "user", content: contentParts }], modalities: ["image", "text"], image_config: { image_size: "2K" } })
+headers: {
+"Authorization": "Bearer " + S.key,
+"Content-Type": "application/json",
+"HTTP-Referer": location.href,
+"X-Title": "CircleSim"
+},
+body: JSON.stringify({
+model: S.im,
+messages: [{ role: "user", content: parts }],
+modalities: ["image", "text"],
+image_config: { image_size: "2K" }
+})
 });
-const data = await res.json();
-const msg = data.choices?.[0]?.message;
-if (msg?.images?.[0]?.image_url?.url) return msg.images[0].image_url.url;
-if (Array.isArray(msg?.content)) { const p = msg.content.find(x => x.type === "image_url"); if (p?.image_url?.url) return p.image_url.url; }
-} catch (e) { showToast("Image error: " + e.message); }
+const d = await r.json();
+const m = d.choices?.[0]?.message;
+if (m?.images?.[0]?.image_url?.url) return m.images[0].image_url.url;
+if (Array.isArray(m?.content)) {
+const p = m.content.find(x => x.type === "image_url");
+if (p?.image_url?.url) return p.image_url.url;
+}
+} catch (e) { toast("Photo error: " + e.message); }
 return null;
 }
-function renderCast() {
-document.getElementById("castContainer").innerHTML = state.cast.map((c, idx) => {
-const flirtCtrl = !c.isGF ? <div class="switch-row"><span>Flirt Mode (Try to win Emeer)</span><input type="checkbox" ${c.flirt ? "checked" : ""} onchange="toggleFlirt(${idx}, this.checked)"></div> : <div style="font-size:12px;color:#ff7aa8;">Main Girlfriend (Spicy & Playfully Yandere ON)</div>;
-return <div class="cast-card"><div class="cast-top">${renderAvatar(c, 50)}<div style="flex:1;"><div style="font-weight:700;font-size:15px;">${c.name} ${c.isGF ? "💕" : ""}</div><div style="font-size:12px;color:var(--muted);">${c.role}</div></div><label class="pill-btn" style="cursor:pointer;">📷 Photo<input type="file" accept="image/*" style="display:none;" onchange="uploadCharPhoto(${idx}, event)"></label></div><div style="font-size:12.5px;color:var(--muted);">${escapeHtml(c.publicBio)}</div>${flirtCtrl}</div>;
+function drawCast() {
+document.getElementById("castList").innerHTML = S.cast.map((c, i) => {
+const fl = !c.gf
+? <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span>Flirt Mode</span><input type="checkbox" ${c.fl ? "checked" : ""} onchange="tglFl(${i},this.checked)" style="width:40px;height:22px;accent-color:var(--accent)"></div>
+: 'Main Girlfriend (Spicy & Yandere ON)';
+return `
+
+
+${avHtml(c, 50)}
+
+${esc(c.name)}${c.gf ? " 💕" : ""}
+${esc(c.role)}
+📷 Photo
+${esc(c.bio)}
+${fl}
+`;
 }).join("");
 }
-function toggleFlirt(idx, val) { state.cast[idx].flirt = val; saveState(); showToast(${state.cast[idx].name} Flirt Mode: ${val ? "ON" : "OFF"}); }
-function uploadCharPhoto(idx, event) {
-const file = event.target.files?.[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(e) {
-const img = new Image();
-img.onload = function() {
-const canvas = document.createElement("canvas");
-const maxDim = 512; let w = img.width, h = img.height;
-if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
-else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
-canvas.width = w; canvas.height = h;
-canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-state.cast[idx].avatar = canvas.toDataURL("image/jpeg", 0.82);
-saveState(); renderCast(); showToast(Saved ${state.cast[idx].name}'s reference photo!);
+function tglFl(i, v) {
+S.cast[i].fl = v ? 1 : 0;
+save();
+toast(${S.cast[i].name} Flirt: ${v ? "ON" : "OFF"});
+}
+function upPic(i, ev) {
+const f = ev.target.files?.[0];
+if (!f) return;
+const rd = new FileReader();
+rd.onload = function(e) {
+const im = new Image();
+im.onload = function() {
+const cv = document.createElement("canvas");
+const mx = 512;
+let w = im.width, h = im.height;
+if (w > h && w > mx) { h = Math.round(h * mx / w); w = mx; }
+else if (h > mx) { w = Math.round(w * mx / h); h = mx; }
+cv.width = w; cv.height = h;
+cv.getContext("2d").drawImage(im, 0, 0, w, h);
+S.cast[i].av = cv.toDataURL("image/jpeg", 0.82);
+save(); drawCast();
+toast(Saved ${S.cast[i].name}'s photo!);
 };
-img.src = e.target.result;
+im.src = e.target.result;
 };
-reader.readAsDataURL(file);
+rd.readAsDataURL(f);
 }
-function loadSettingsUI() {
-document.getElementById("apiKeyInput").value = state.apiKey;
-document.getElementById("chatModelInput").value = state.chatModel;
-document.getElementById("imgModelInput").value = state.imgModel;
-document.getElementById("memoryBox").value = state.memory;
-}
-function saveSettings() {
-state.apiKey = document.getElementById("apiKeyInput").value.trim();
-state.chatModel = document.getElementById("chatModelInput").value;
-state.imgModel = document.getElementById("imgModelInput").value;
-saveState(); showToast("Settings saved!");
-}
-function saveMemoryManual() { state.memory = document.getElementById("memoryBox").value; saveState(); }
-function resetAllData() { if (confirm("Reset all chats, photos, and feed back to default?")) { localStorage.removeItem("circleSimState"); location.reload(); } }
-function nowTime() { return new Date().toTimeString().slice(0, 5); }
-function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m])); }
-renderFeed();
+initUI();
+drawFeed();
