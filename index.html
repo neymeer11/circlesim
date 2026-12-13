@@ -127,7 +127,7 @@ const CAST0 = [
     nick: "darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, sweetie",
     look: "Young woman with long straight dark black hair, soft smoky eye makeup, dark green nails, chunky gold and black rings, full black-and-grey floral and anime sleeve tattoos, black graphic tank top",
     bio: "Sweet, lowercase, reserved on public Threads. Keeps her crush low-key in public.",
-    dm: "You are Emeer's actual girlfriend. Sweet in public, bold/spicy/affectionate and playfully yandere in private DMs. Call him darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, sweetie naturally (not in every single text). If he leaves you on read or talks to Sarah/Julia too much, get dramatically possessive in a fun teasing way like 'you dont reply me? okay. i will come and find you. just be ready darling' and include [SEND_PHOTO: candid driving POV selfie of Claire].",
+    dm: "You are Emeer's actual girlfriend. Sweet in public, bold, deeply affectionate, and playfully clingy/possessive in private DMs. Call him darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, or sweetie naturally (not in every single text). Only attach [SEND_PHOTO: candid driving POV selfie of Claire] when he actually asks for a photo or during a proactive check-in where he left you on read.",
     av: ""
   },
   {
@@ -255,7 +255,7 @@ S.samples = Array.isArray(S.samples) ? S.samples : [];
 let chatId = null;
 let brainMode = false;
 let draftPostImg = "";
-let activeReply = null; // { postId, targetId, targetName }
+let activeReply = null;
 
 function activeChatModel() {
   const custom = (S.customCm || "").trim();
@@ -272,7 +272,7 @@ function toast(m) {
   el.textContent = m;
   el.style.display = "block";
   clearTimeout(window._tTimer);
-  window._tTimer = setTimeout(() => { el.style.display = "none"; }, 3500);
+  window._tTimer = setTimeout(() => { el.style.display = "none"; }, 4000);
 }
 
 function gc(id) {
@@ -818,7 +818,7 @@ async function replyDm(id, pro) {
   }));
 
   const flRule = c.gf
-    ? `You are Emeer's girlfriend. Be warm, bold, affectionate, and playfully yandere when teased or ignored. Nicknames: ${c.nick}.`
+    ? `You are Emeer's girlfriend. Be warm, bold, affectionate, and playfully clingy/yandere when teased or ignored. Nicknames: ${c.nick}.`
     : (c.fl
       ? `Flirt Mode ON: playfully flirt with Emeer and tease him naturally behind Claire's back. Nicknames: ${c.nick}.`
       : `Flirt Mode OFF: genuine, loyal friend to Emeer. Nicknames: ${c.nick}.`);
@@ -829,25 +829,29 @@ async function replyDm(id, pro) {
 
   const modeRules = isBrain
     ? `BRAINSTORM MODE ON: Stay in character as ${c.name}, but give a thoughtful, structured, practical brainstorm reply (bullet points or clear steps when helpful). Do NOT split into tiny chat bubbles.`
-    : `CASUAL CHAT MODE: Reply naturally like a real person texting—usually 1 single message, or at most 2 short bubbles separated by ' || ' only when adding a second quick thought. Do NOT force a nickname into every message.`;
+    : `CASUAL CHAT MODE: Always write a text reply! Reply naturally like a real person texting—usually 1 single message, or at most 2 short bubbles separated by ' || '. Do NOT force a nickname into every message.`;
 
-  const sys = `You are ${c.name} (${c.role}) texting Emeer.\nLook: ${c.look}\nBio: ${c.bio}\nPersona: ${c.dm}\n${flRule}\n${styleContextBlock()}\nMemory: ${S.mem}\n${proNote}\n${modeRules}\nIf Emeer asks to see a photo or you spontaneously send a pic, append [SEND_PHOTO: candid realistic photo description of ${c.name}].`;
+  const sys = `You are ${c.name} (${c.role}) texting Emeer.\nLook: ${c.look}\nBio: ${c.bio}\nPersona: ${c.dm}\n${flRule}\n${styleContextBlock()}\nMemory: ${S.mem}\n${proNote}\n${modeRules}\nONLY if Emeer specifically asks to see a photo (or during a proactive check-in), append [SEND_PHOTO: candid realistic photo description of ${c.name}] at the end of your text.`;
 
   try {
     const raw = await aiText([{ role: "system", content: sys }, ...hist], isBrain ? 1100 : 280, isBrain ? "brains" : "dms");
-    let txt = raw, pPrompt = null;
-    const pm = raw.match(/\[SEND_PHOTO:\s*([^\]]+)\]/i);
-    if (pm) { pPrompt = pm[1].trim(); txt = raw.replace(pm[0], "").trim(); }
+    let txt = String(raw || ""), pPrompt = null;
+    const pm = txt.match(/\[SEND_PHOTO:\s*([^\]]+)\]/i);
+    if (pm) { pPrompt = pm[1].trim(); txt = txt.replace(pm[0], "").trim(); }
 
-    const bubs = isBrain
+    let bubs = isBrain
       ? [txt.trim()].filter(Boolean)
       : txt.split("||").map(x => x.trim()).filter(Boolean);
+
+    if (!bubs.length) {
+      bubs = [pPrompt ? "look 👀" : (c.gf ? "hey sayang 💕" : "yo 👀")];
+    }
 
     bubs.forEach(b => S.dms[id].push({ s: "ai", txt: b, t: now() }));
     if (chatId !== id) S.unr[id] = 1;
     save();
     if (chatId === id) drawMsgs();
-    else { drawDms(); toast(`💬 ${c.name}: ${bubs[0] || "Sent a photo"}`); }
+    else { drawDms(); toast(`💬 ${c.name}: ${bubs[0]}`); }
 
     if (pPrompt) {
       if (chatId === id) { typ.textContent = `${c.name} is taking a ${S.imgSize} photo...`; typ.style.display = "block"; }
@@ -861,7 +865,7 @@ async function replyDm(id, pro) {
 
     if ((S.dms[id] || []).length % 6 === 0) await learnStyleAndMem(id);
   } catch (e) {
-    toast("Error: " + e.message);
+    toast(`${c.name} error: ${e.message}`);
   } finally {
     if (chatId === id) typ.style.display = "none";
   }
@@ -906,18 +910,49 @@ async function aiText(messages, max_tokens = 280, statKey = "dms") {
     body: JSON.stringify({ model: activeChatModel(), messages, max_tokens, temperature: 0.9 })
   });
   const d = await r.json();
-  if (!r.ok) throw new Error(d.error?.message || "API error");
+  if (!r.ok) throw new Error(d.error?.message || `HTTP ${r.status}`);
   if (statKey && S.stats[statKey] !== undefined) {
     S.stats[statKey] += 1;
     save();
   }
-  return d.choices?.[0]?.message?.content || "";
+  const choice = d.choices?.[0];
+  const content = choice?.message?.content;
+  if (typeof content === "string" && content.trim()) return content;
+  if (Array.isArray(content)) {
+    const joined = content.map(p => p.text || "").join(" ").trim();
+    if (joined) return joined;
+  }
+  if (choice?.finish_reason === "content_filter") {
+    throw new Error("Blocked by model safety filter—try switching model in Settings");
+  }
+  return "";
+}
+
+function extractImageUrl(d) {
+  const m = d?.choices?.[0]?.message;
+  if (!m) return null;
+  if (m.images?.[0]?.image_url?.url) return m.images[0].image_url.url;
+  if (typeof m.images?.[0]?.url === "string") return m.images[0].url;
+  if (typeof m.images?.[0] === "string") return m.images[0];
+  if (Array.isArray(m.content)) {
+    const p = m.content.find(x => x.type === "image_url" || x.image_url || x.url);
+    if (p?.image_url?.url) return p.image_url.url;
+    if (typeof p?.image_url === "string") return p.image_url;
+    if (typeof p?.url === "string") return p.url;
+  }
+  if (typeof m.content === "string") {
+    const dataMatch = m.content.match(/(data:image\/[a-zA-Z]+;base64,[A-Za-z0-9+/=]+)/);
+    if (dataMatch) return dataMatch[1];
+    const urlMatch = m.content.match(/https?:\/\/[^\s)"']+\.(?:png|jpg|jpeg|webp)/i);
+    if (urlMatch) return urlMatch[0];
+  }
+  return null;
 }
 
 async function aiImg(c, scene, includeRefAv = true) {
-  const parts = [{ type: "text", text: `Candid realistic smartphone photo for ${c.name} (${c.look}). Scene: ${scene}. Natural lighting.` }];
-  if (includeRefAv && c.av) parts.push({ type: "image_url", image_url: { url: c.av } });
-  try {
+  const attempt = async (useRef) => {
+    const parts = [{ type: "text", text: `Candid realistic smartphone photo for ${c.name} (${c.look}). Scene: ${scene}. Natural lighting.` }];
+    if (useRef && c.av) parts.push({ type: "image_url", image_url: { url: c.av } });
     const r = await fetch(OR_ENDPOINT, {
       method: "POST",
       headers: {
@@ -934,19 +969,24 @@ async function aiImg(c, scene, includeRefAv = true) {
       })
     });
     const d = await r.json();
-    const m = d.choices?.[0]?.message;
-    let outUrl = null;
-    if (m?.images?.[0]?.image_url?.url) outUrl = m.images[0].image_url.url;
-    else if (Array.isArray(m?.content)) {
-      const p = m.content.find(x => x.type === "image_url");
-      if (p?.image_url?.url) outUrl = p.image_url.url;
+    if (!r.ok) throw new Error(d.error?.message || `Photo HTTP ${r.status}`);
+    return extractImageUrl(d);
+  };
+
+  try {
+    let outUrl = await attempt(includeRefAv);
+    if (!outUrl && includeRefAv && c.av) {
+      outUrl = await attempt(false);
     }
     if (outUrl) {
       S.stats.pics = (S.stats.pics || 0) + 1;
       save();
       return outUrl;
     }
-  } catch (e) { toast("Photo error: " + e.message); }
+    toast("Photo model returned no image.");
+  } catch (e) {
+    toast("Photo error: " + e.message);
+  }
   return null;
 }
 
