@@ -5,79 +5,114 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="CircleSim">
-<title>CircleSim</title>
+<meta name="apple-mobile-web-app-title" content="CircleSim X">
+<title>CircleSim X • Status Edition</title>
 <style>
   :root {
-    --bg: #0b0b0f; --card: #15151d; --card2: #1e1e29; --border: #2a2a38;
-    --text: #f4f4f8; --muted: #9393a8; --accent: #ff4d8d; --accent2: #7c5cff;
-    --st: env(safe-area-inset-top, 20px); --sb: env(safe-area-inset-bottom, 20px);
+    --bg: #000000; --card: #0d0f14; --card2: #16181c; --border: #2f3336;
+    --text: #e7e9ea; --muted: #71767b; --accent: #ff4d8d; --accent2: #1d9bf0;
+    --green: #00ba7c; --st: env(safe-area-inset-top, 20px); --sb: env(safe-area-inset-bottom, 20px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
   }
   header {
-    padding: calc(var(--st) + 10px) 16px 12px;
-    background: rgba(11,11,15,0.94); backdrop-filter: blur(16px);
+    padding: calc(var(--st) + 8px) 14px 10px;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; z-index: 10; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 15; gap: 6px;
   }
-  .brand { font-weight: 800; font-size: 20px; white-space: nowrap; }
+  .brand { font-weight: 900; font-size: 19px; letter-spacing: -0.4px; display: flex; align-items: center; gap: 5px; }
   .brand span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .btn {
     background: var(--card2); border: 1px solid var(--border); color: var(--text);
-    padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: 0.15s;
   }
-  .btn.pri { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; }
-  .btn.on { border-color: var(--accent); background: rgba(255,77,141,0.18); color: #ff8fb8; }
+  .btn:active { transform: scale(0.96); }
+  .btn.pri { background: var(--accent2); border: none; color: #fff; }
+  .btn.pink { background: linear-gradient(135deg, var(--accent), #9b4dff); border: none; color: #fff; }
+  .btn.on { border-color: var(--accent); background: rgba(255,77,141,0.16); color: #ff8fb8; }
   main { flex: 1; overflow-y: auto; padding-bottom: 88px; -webkit-overflow-scrolling: touch; }
   .view { display: none; }
   .view.on { display: block; }
   .av {
     width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
-    background: #262636; display: flex; align-items: center; justify-content: center;
-    font-weight: 700; color: #fff; border: 1.5px solid var(--border);
+    background: #202327; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #fff; border: 1.5px solid var(--border); cursor: pointer; position: relative;
   }
-  .av.gf { border-color: var(--accent); box-shadow: 0 0 10px rgba(255,77,141,0.4); }
+  .av.gf { border-color: var(--accent); box-shadow: 0 0 10px rgba(255,77,141,0.45); }
   .inp {
     width: 100%; background: var(--card2); border: 1px solid var(--border); color: var(--text);
     border-radius: 14px; padding: 10px 12px; font-size: 14px; font-family: inherit; outline: none;
   }
-  .post { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
-  .post-img {
-    width: 100%; max-height: 300px; object-fit: cover; border-radius: 14px;
-    margin: 6px 0 8px; border: 1px solid var(--border); display: block;
+  .inp:focus { border-color: var(--accent2); }
+  
+  /* Status / X Banner */
+  .status-bar {
+    background: linear-gradient(90deg, rgba(29,155,240,0.12), rgba(255,77,141,0.14));
+    border-bottom: 1px solid var(--border); padding: 9px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px;
   }
+  .aura-pill {
+    background: rgba(255,255,255,0.08); padding: 3px 9px; border-radius: 99px;
+    font-weight: 700; font-size: 11px; color: #ffd166; white-space: nowrap;
+  }
+
+  /* Post & X Timeline */
+  .post { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 11px; }
+  .post-hdr { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; line-height: 1.2; }
+  .handle { color: var(--muted); font-size: 13px; }
+  .verified { color: var(--accent2); font-size: 13px; }
+  .post-txt { font-size: 15px; line-height: 1.42; margin: 5px 0 8px; white-space: pre-wrap; word-break: break-word; }
+  .post-img {
+    width: 100%; max-height: 340px; object-fit: cover; border-radius: 16px;
+    margin: 6px 0 8px; border: 1px solid var(--border); display: block; background: #111;
+  }
+  .x-actions {
+    display: flex; justify-content: space-between; max-width: 340px;
+    color: var(--muted); font-size: 12.5px; margin-top: 6px; user-select: none;
+  }
+  .x-act { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 4px 6px; border-radius: 99px; }
+  .x-act:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+  .x-act.liked { color: #f91880; }
+  .x-act.reposted { color: var(--green); }
+
   .badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 700; background: var(--card2); color: var(--muted); }
   .badge.gf { background: rgba(255,77,141,0.2); color: #ff7aa8; }
-  .badge.fl { background: rgba(124,92,255,0.22); color: #b4a2ff; }
-  .rep-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .badge.fl { background: rgba(29,155,240,0.2); color: #7ac4ff; }
+
+  .rep-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; border-left: 2px solid var(--border); padding-left: 10px; }
   .rep {
-    font-size: 13px; background: var(--card); border: 1px solid rgba(255,255,255,0.03);
+    font-size: 13.5px; background: var(--card); border: 1px solid rgba(255,255,255,0.05);
     padding: 8px 10px; border-radius: 12px; line-height: 1.38;
   }
   .rep-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
   .rep-act { font-size: 11px; color: var(--muted); cursor: pointer; font-weight: 600; }
-  .rep-act:hover { color: var(--text); }
   .rep-box { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+
   .row { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-  #modal { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: none; flex-direction: column; }
-  #modal.on { display: flex; }
+  .row:active { background: var(--card2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+
+  /* Modals */
+  #modal, #profModal { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: none; flex-direction: column; }
+  #modal.on, #profModal.on { display: flex; }
   .msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
   .m { max-width: 82%; padding: 10px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.42; word-wrap: break-word; }
   .m.ai { align-self: flex-start; background: var(--card2); border-bottom-left-radius: 5px; }
-  .m.user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-bottom-right-radius: 5px; }
-  .m img { max-width: 100%; border-radius: 12px; margin-top: 6px; display: block; }
+  .m.user { align-self: flex-end; background: var(--accent2); color: #fff; border-bottom-right-radius: 5px; }
+  .m img { max-width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; margin-top: 6px; display: block; }
   .bar {
-    padding: 10px 12px calc(var(--sb) + 10px);
-    background: var(--card); border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center;
+    padding: 8px 12px calc(var(--sb) + 8px);
+    background: var(--card); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px;
   }
-  .sec { padding: 16px; border-bottom: 1px solid var(--border); }
+  .bar-row { display: flex; gap: 8px; align-items: center; width: 100%; }
+
+  .sec { padding: 14px 16px; border-bottom: 1px solid var(--border); }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
     padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px;
@@ -86,144 +121,193 @@
   .stat { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
   .stat-k { font-size: 11px; color: var(--muted); }
   .stat-v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+
   nav {
     position: fixed; bottom: 0; left: 0; right: 0;
-    padding: 8px 12px calc(var(--sb) + 8px);
-    background: rgba(15,15,22,0.96); backdrop-filter: blur(16px);
+    padding: 8px 12px calc(var(--sb) + 6px);
+    background: rgba(0,0,0,0.92); backdrop-filter: blur(16px);
     border-top: 1px solid var(--border); display: flex; justify-content: space-around; z-index: 20;
   }
   .nb {
     background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
     display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; position: relative;
   }
-  .nb.on { color: var(--accent); }
+  .nb.on { color: var(--text); font-weight: 800; }
   .toast {
-    position: fixed; top: calc(var(--st) + 56px); left: 16px; right: 16px;
-    background: #232332; border: 1px solid var(--accent); color: #fff; padding: 12px;
-    border-radius: 14px; font-size: 13px; z-index: 100; display: none;
+    position: fixed; top: calc(var(--st) + 54px); left: 14px; right: 14px;
+    background: #16181c; border: 1px solid var(--accent2); color: #fff; padding: 11px 14px;
+    border-radius: 14px; font-size: 13px; z-index: 120; display: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6); cursor: pointer;
   }
 </style>
 </head>
 <body>
 <div id="toast" class="toast"></div>
 <header>
-  <div class="brand">✦ <span>CircleSim</span></div>
-  <div style="display:flex;gap:6px">
+  <div class="brand">𝕏 <span>StatusSim</span></div>
+  <div style="display:flex;gap:5px;align-items:center">
+    <button class="btn" id="btnAutoCheck" title="Human-like auto check-ins">🟢 Live</button>
     <button class="btn" id="btnCheckIn">⚡ Check-In</button>
-    <button class="btn" id="btnFeedPicToggle">📸 Pics: ON</button>
+    <button class="btn" id="btnFeedPicToggle">📸 Pics</button>
     <button class="btn pri" id="btnRefresh">↻ Feed</button>
   </div>
 </header>
 <main id="appMain"></main>
 <div id="modal"></div>
+<div id="profModal"></div>
 <nav id="appNav"></nav>
 
 <script>
 const OR_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
+/* --- IndexedDB Media Vault (Prevents 5MB localStorage crashes!) --- */
+const MediaDB = {
+  db: null,
+  cache: {},
+  init() {
+    return new Promise((resolve) => {
+      const req = indexedDB.open("CircleSimMediaDB", 1);
+      req.onupgradeneeded = e => e.target.result.createObjectStore("imgs");
+      req.onsuccess = e => {
+        this.db = e.target.result;
+        const tx = this.db.transaction("imgs", "readonly");
+        const st = tx.objectStore("imgs");
+        const cur = st.openCursor();
+        cur.onsuccess = ev => {
+          const c = ev.target.result;
+          if (c) { this.cache[c.key] = c.value; c.continue(); }
+          else resolve();
+        };
+        cur.onerror = () => resolve();
+      };
+      req.onerror = () => resolve();
+    });
+  },
+  put(id, dataUrl) {
+    if (!dataUrl) return "";
+    this.cache[id] = dataUrl;
+    if (this.db) {
+      try {
+        const tx = this.db.transaction("imgs", "readwrite");
+        tx.objectStore("imgs").put(dataUrl, id);
+      } catch (e) {}
+    }
+    return "idb:" + id;
+  },
+  get(ref) {
+    if (!ref) return "";
+    if (ref.startsWith("idb:")) return this.cache[ref.slice(4)] || "";
+    return ref;
+  }
+};
+
 const CAST0 = [
   {
-    id: "claire", name: "Claire", role: "Girlfriend (Main)", g: "F", gf: 1, fl: 1,
+    id: "claire", name: "Claire", handle: "@clairebear", role: "Girlfriend (Main)", g: "F", gf: 1, fl: 1, aff: 95,
     nick: "darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, sweetie",
     look: "Young woman with long straight dark black hair, soft smoky eye makeup, dark green nails, chunky gold and black rings, full black-and-grey floral and anime sleeve tattoos, black graphic tank top",
-    bio: "Sweet, lowercase, reserved on public Threads. Keeps her crush low-key in public.",
-    dm: "You are Emeer's actual girlfriend. Sweet in public, bold, deeply affectionate, and playfully clingy/possessive in private DMs. Call him darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, or sweetie naturally (not in every single text). Reply quickly in casual chat.",
+    bio: "sweet, lowercase, reserved on public timeline. lowkey obsessed w my boo 🖤",
+    dm: "You are Emeer's actual girlfriend. Sweet in public, bold, deeply affectionate, and playfully clingy/possessive in private DMs. Notice what he posts on the timeline! Call him darling, sweetheart, sayang, baby, babyboo, my boo, my love, loml, or sweetie naturally.",
     av: ""
   },
   {
-    id: "sarah", name: "Sarah", role: "19yo Bestie (Secretly Flirty)", g: "F", gf: 0, fl: 1,
+    id: "sarah", name: "Sarah", handle: "@sarahxpink", role: "19yo Bestie (Secretly Flirty)", g: "F", gf: 0, fl: 1, aff: 84,
     nick: "emeer, emeer my baby",
     look: "19-year-old blonde woman with bright blue eyes, warm radiant smile, manicured pink nails, trendy pink or white casual top",
-    bio: "19, blonde, blue eyes, loves makeup, nails done, color pink, R&B music, hanging out & gossip.",
+    bio: "19 🎀 pink everything • nails done • r&b late nights • certified yapper",
     dm: "You are Emeer's 19-year-old ride-or-die bestie. Bubbly, smart, funny, love R&B, pink, nails, and tea. Secretly flirty behind Claire's back—especially late at night ('emeer my baby please spend time with me claire is asleeepppp i miss you').",
     av: ""
   },
   {
-    id: "julia", name: "Julia", role: "Chaotic Wingwoman (Flirty)", g: "F", gf: 0, fl: 1,
+    id: "julia", name: "Julia", handle: "@chaoticjules", role: "Chaotic Wingwoman (Flirty)", g: "F", gf: 0, fl: 1, aff: 80,
     nick: "emeer, emeer my boyyy",
     look: "Young woman with wavy chestnut-brown hair and curtain bangs, freckles, single silver nose hoop, silver helix earring, delicate layered necklaces, black sleeveless top, pastel floral watercolor sleeve tattoo",
-    bio: "Witty, chaotic cafe-hopper with a watercolor floral sleeve tattoo.",
+    bio: "cafe-hopper ☕ watercolor ink • professional instigator",
     dm: "You are Emeer's funky, chaotic friend who calls him 'emeer' and 'emeer my boyyy'. Wingwoman in public, constantly flirting and teasing him in private DMs trying to win him over.",
     av: ""
   },
   {
-    id: "maya", name: "Maya", role: "Cafe Hopper", g: "F", gf: 0, fl: 1,
+    id: "maya", name: "Maya", handle: "@mayamatcha", role: "Cafe Hopper", g: "F", gf: 0, fl: 1, aff: 70,
     nick: "emeer",
     look: "21yo woman, wavy dark hair, gold hoops, linen shirt, iced matcha",
-    bio: "Iced matcha addict, sunset chaser, sarcastic Threads commentator.",
+    bio: "iced matcha addict 🍵 sunset chaser • dry humor",
     dm: "Witty cafe lover with dry humor and subtle flirty teasing.",
     av: ""
   },
   {
-    id: "nisa", name: "Nisa", role: "3 AM Gamer", g: "F", gf: 0, fl: 1,
+    id: "nisa", name: "Nisa", handle: "@nisaplays", role: "3 AM Gamer", g: "F", gf: 0, fl: 1, aff: 75,
     nick: "emeer, bro",
     look: "20yo woman, messy bun, curtain bangs, graphic hoodie, headset, LED room",
-    bio: "Nocturnal ranked gamer, 3 AM mamak craver, unhinged overthinker.",
-    dm: "Nocturnal gamer girl with cozy late-night flirting.",
+    bio: "nocturnal ranked demon 🎮 3am mamak craver",
+    dm: "Nocturnal gamer girl with cozy late-night flirting and gaming banter.",
     av: ""
   },
   {
-    id: "chloe", name: "Chloe", role: "Fashion It-Girl", g: "F", gf: 0, fl: 1,
+    id: "chloe", name: "Chloe", handle: "@chloeluxe", role: "Fashion It-Girl", g: "F", gf: 0, fl: 1, aff: 68,
     nick: "emeer",
     look: "22yo woman, glossy blowout, sunglasses on head, chic athleisure",
-    bio: "Pilates, iced americano, dramatic rants.",
+    bio: "pilates, iced americano & main character energy ✨",
     dm: "Confident, boujee, playful and flirtatious.",
     av: ""
   },
   {
-    id: "hana", name: "Hana", role: "Indie Bookworm", g: "F", gf: 0, fl: 1,
+    id: "hana", name: "Hana", handle: "@hanapoetry", role: "Indie Bookworm", g: "F", gf: 0, fl: 1, aff: 72,
     nick: "emeer",
     look: "20yo woman, dark hair with bangs, wire glasses, cozy cardigan",
-    bio: "Indie playlists, rainy evenings, quiet cafes.",
+    bio: "indie playlists, rainy evenings & quiet bookstores 📖",
     dm: "Gentle, poetic, shy-flirty with song recs.",
     av: ""
   },
   {
-    id: "rina", name: "Rina", role: "Gym-Baddie", g: "F", gf: 0, fl: 1,
+    id: "rina", name: "Rina", handle: "@rinalifts", role: "Gym-Baddie", g: "F", gf: 0, fl: 1, aff: 74,
     nick: "emeer",
     look: "21yo woman, sleek braid, gym jacket, confident smirk",
-    bio: "Zero filter, heavy lifts, timeline call-outs.",
+    bio: "zero filter • heavy lifts • timeline menace 💪",
     dm: "Bold, blunt, teasing gym-baddie.",
     av: ""
   },
-  { id: "amir", name: "Amir", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "bro, emeer", look: "21yo guy streetwear", bio: "Mamak at 2am? Say less.", dm: "Loyal Malaysian bro who roasts Emeer.", av: "" },
-  { id: "daniel", name: "Daniel", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "man, emeer", look: "22yo guy hoodie", bio: "Overthinking in LDP traffic.", dm: "Chill relatable bro.", av: "" },
-  { id: "ryan", name: "Ryan", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "bro", look: "20yo sporty guy", bio: "Gym, protein, repeat.", dm: "Hype bro friend.", av: "" },
-  { id: "zaf", name: "Zaf", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "weii, emeer", look: "21yo guy glasses", bio: "Tech nerd & meme dealer.", dm: "Sarcastic meme bro.", av: "" },
-  { id: "kai", name: "Kai", role: "Bro Squad", g: "M", gf: 0, fl: 0, nick: "dude, emeer", look: "22yo guy denim jacket", bio: "Late night drives and R&B.", dm: "Laid-back bro.", av: "" }
+  { id: "amir", name: "Amir", handle: "@amirkl", role: "Bro Squad", g: "M", gf: 0, fl: 0, aff: 88, nick: "bro, emeer", look: "21yo guy streetwear", bio: "Mamak at 2am? Say less.", dm: "Loyal Malaysian bro who roasts Emeer and checks up on him.", av: "" },
+  { id: "daniel", name: "Daniel", handle: "@danieldrives", role: "Bro Squad", g: "M", gf: 0, fl: 0, aff: 82, nick: "man, emeer", look: "22yo guy hoodie", bio: "Overthinking in LDP traffic.", dm: "Chill relatable bro.", av: "" },
+  { id: "ryan", name: "Ryan", handle: "@ryanfit", role: "Bro Squad", g: "M", gf: 0, fl: 0, aff: 79, nick: "bro", look: "20yo sporty guy", bio: "Gym, protein, repeat.", dm: "Hype bro friend.", av: "" },
+  { id: "zaf", name: "Zaf", handle: "@zafcodes", role: "Bro Squad", g: "M", gf: 0, fl: 0, aff: 85, nick: "weii, emeer", look: "21yo guy glasses", bio: "Tech nerd & meme dealer.", dm: "Sarcastic meme bro.", av: "" },
+  { id: "kai", name: "Kai", handle: "@kaivibes", role: "Bro Squad", g: "M", gf: 0, fl: 0, aff: 80, nick: "dude, emeer", look: "22yo guy denim jacket", bio: "Late night drives and R&B.", dm: "Laid-back bro.", av: "" }
 ];
 
 const DEFAULT_S = {
   key: "",
-  cm: "openai/gpt-6.1-terra",
+  cm: "google/gemini-2.5-flash",
   customCm: "",
-  im: "google/gemini-nano-banana-3",
-  imgSize: "2K",
+  im: "google/gemini-2.5-flash-image-preview",
+  imgSize: "1K",
   feedPics: true,
+  autoLive: true,
+  aura: 1250,
+  followers: 1420,
+  headline: "🔥 Trending in your Circle: Late night cravings & who Emeer is texting rn 👀",
   cast: CAST0,
   posts: [
     {
       id: "1", a: "claire", t: "12m",
       txt: "lowkey sleepy already... someone remind me to drink water pls 🤍",
-      img: "", lk: 14,
+      img: "", lk: 24, rt: 3, vw: 142, liked: false,
       rep: [
-        { id: "r1", a: "sarah", replyTo: null, txt: "drink ur water bestie!! also emeer go remind her rn 👀" },
-        { id: "r2", a: "amir", replyTo: null, txt: "bro is sleeping already 💀" }
+        { id: "r1", a: "sarah", replyTo: null, txt: "drink ur water bestie!! also @emeer go remind her rn 👀" },
+        { id: "r2", a: "amir", replyTo: null, txt: "bro is probably gaming already 💀" }
       ]
     },
     {
       id: "2", a: "julia", t: "28m",
-      txt: "why do people leave messages on delivered for 2 hours and post on their story 😭 couldn't be me",
-      img: "", lk: 23,
+      txt: "why do people leave messages on delivered for 2 hours and post on the timeline 😭 couldn't be me",
+      img: "", lk: 38, rt: 5, vw: 210, liked: false,
       rep: [
         { id: "r3", a: "maya", replyTo: null, txt: "name drop or keep it in drafts 👀" },
-        { id: "r4", a: "rina", replyTo: null, txt: "emeer my boyyy feel attacked yet?? 😂" }
+        { id: "r4", a: "rina", replyTo: null, txt: "@emeer my boyyy feel attacked yet?? 😂" }
       ]
     },
     {
       id: "3", a: "nisa", t: "1h",
       txt: "3am cravings hitting dangerous levels rn. roti canai banjir or spicy ramen?",
-      img: "", lk: 19,
+      img: "", lk: 19, rt: 2, vw: 98, liked: false,
       rep: [
         { id: "r5", a: "daniel", replyTo: null, txt: "roti canai banjir clear winner" }
       ]
@@ -241,44 +325,62 @@ const DEFAULT_S = {
       { s: "ai", txt: "emeer my boyyy 👀 saw u online", t: "01:22" }
     ]
   },
-  unr: { claire: 1, sarah: 1 },
+  unr: { claire: 1, sarah: 1, julia: 1 },
   mem: "User is Emeer (in Malaysia). Claire is his girlfriend whom he respects and stays loyal to. Sarah (19yo bestie) and Julia (wingwoman) playfully flirt and compete for his attention.",
   style: "Casual, direct, expressive, adaptable between chill banter and sharp practical talk.",
   samples: [],
   stats: { dms: 0, brains: 0, feeds: 0, pics: 0 }
 };
 
-let S = Object.assign({}, DEFAULT_S, JSON.parse(localStorage.getItem("csim_v5") || "null") || {});
+let S = Object.assign({}, DEFAULT_S, JSON.parse(localStorage.getItem("csim_v6") || localStorage.getItem("csim_v5") || "null") || {});
 S.stats = Object.assign({ dms: 0, brains: 0, feeds: 0, pics: 0 }, S.stats || {});
 S.samples = Array.isArray(S.samples) ? S.samples : [];
 if (!S.cast || !S.cast.length) S.cast = CAST0;
+// Ensure new fields exist on old saved cast
+S.cast = S.cast.map(c => {
+  const def = CAST0.find(x => x.id === c.id) || {};
+  return Object.assign({ handle: "@" + c.id, aff: 75 }, def, c);
+});
 
 let chatId = null;
 let brainMode = false;
 let draftPostImg = "";
+let draftDmImg = "";
 let activeReply = null;
+let lastActivityTime = Date.now();
 
 function activeChatModel() {
   const custom = (S.customCm || "").trim();
-  return custom ? custom : (S.cm || "openai/gpt-6.1-terra");
+  return custom ? custom : (S.cm || "google/gemini-2.5-flash");
 }
 
 function save() {
-  try { localStorage.setItem("csim_v5", JSON.stringify(S)); }
-  catch (e) { toast("Storage full! Remove older photos or reset data."); }
+  try {
+    localStorage.setItem("csim_v6", JSON.stringify(S));
+  } catch (e) {
+    // Trim oldest posts if localStorage ever gets tight
+    if (S.posts.length > 15) S.posts = S.posts.slice(0, 15);
+    try { localStorage.setItem("csim_v6", JSON.stringify(S)); }
+    catch (err) { toast("Storage warning: clear old data in Settings."); }
+  }
 }
 
-function toast(m) {
+function toast(m, clickCb = null) {
   const el = document.getElementById("toast");
   if (!el) return;
   el.textContent = m;
   el.style.display = "block";
+  el.onclick = () => {
+    el.style.display = "none";
+    if (clickCb) clickCb();
+  };
   clearTimeout(window._tTimer);
-  window._tTimer = setTimeout(() => { el.style.display = "none"; }, 4000);
+  window._tTimer = setTimeout(() => { el.style.display = "none"; }, 4500);
 }
 
 function gc(id) {
-  return S.cast.find(x => x.id === id) || { id, name: id, role: "", av: "" };
+  if (id === "emeer") return { id: "emeer", name: "Emeer", handle: "@emeer", role: "Main Character", av: "", gf: 0, fl: 0, aff: 100 };
+  return S.cast.find(x => x.id === id) || { id, name: id, handle: "@" + id, role: "Mutual", av: "", aff: 50 };
 }
 
 function esc(s) {
@@ -299,7 +401,7 @@ function parseJsonLoose(raw) {
   return JSON.parse(target);
 }
 
-async function fetchWithTimeout(url, opts, ms = 25000) {
+async function fetchWithTimeout(url, opts, ms = 30000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
@@ -312,11 +414,13 @@ async function fetchWithTimeout(url, opts, ms = 25000) {
   }
 }
 
-function avHtml(c, sz = 42) {
+function avHtml(c, sz = 42, clickable = true) {
   const cls = c.gf ? "av gf" : "av";
-  return c.av
-    ? `<img src="${c.av}" class="${cls}" style="width:${sz}px;height:${sz}px">`
-    : `<div class="${cls}" style="width:${sz}px;height:${sz}px">${esc(c.name[0])}</div>`;
+  const clk = clickable && c.id && c.id !== "emeer" ? `onclick="event.stopPropagation();openProfile('${c.id}')"` : "";
+  const src = MediaDB.get(c.av);
+  return src
+    ? `<img src="${src}" class="${cls}" style="width:${sz}px;height:${sz}px" ${clk}>`
+    : `<div class="${cls}" style="width:${sz}px;height:${sz}px" ${clk}>${esc((c.name || "?")[0])}</div>`;
 }
 
 function resizeDataUrl(file, maxDim, quality, cb) {
@@ -338,6 +442,7 @@ function resizeDataUrl(file, maxDim, quality, cb) {
 }
 
 function recordUserStyle(txt) {
+  lastActivityTime = Date.now();
   const clean = String(txt || "").trim();
   if (!clean) return;
   S.samples.push(clean.slice(0, 180));
@@ -345,9 +450,17 @@ function recordUserStyle(txt) {
   save();
 }
 
+function recentFeedContext() {
+  const recent = S.posts.slice(0, 4).map(p => {
+    const reps = (p.rep || []).slice(-3).map(r => `@${r.a}: "${r.txt}"`).join(", ");
+    return `- Post by @${p.a}: "${p.txt || "[photo]"}" ${p.img ? "[attached photo]" : ""} | Replies: ${reps || "none"}`;
+  }).join("\n");
+  return `Recent X Timeline Activity (everyone in the circle can see this!):\n${recent}`;
+}
+
 function styleContextBlock() {
-  const ex = S.samples.slice(-10).map(x => `- "${x}"`).join("\n");
-  return `Emeer's learned texting style: ${S.style}\nRecent messages sent by Emeer:\n${ex || "- (still learning from Emeer's messages)"}\nMirror Emeer's tone, rhythm, and phrasing naturally without copying lines verbatim.`;
+  const ex = S.samples.slice(-8).map(x => `- "${x}"`).join("\n");
+  return `Emeer's learned texting style: ${S.style}\nRecent messages sent by Emeer:\n${ex || "- (still learning from Emeer's messages)"}\n${recentFeedContext()}`;
 }
 
 function syncHeaderButtons() {
@@ -356,25 +469,38 @@ function syncHeaderButtons() {
     fp.textContent = S.feedPics ? "📸 Pics: ON" : "📸 Pics: OFF";
     fp.classList.toggle("on", !!S.feedPics);
   }
+  const ac = document.getElementById("btnAutoCheck");
+  if (ac) {
+    ac.textContent = S.autoLive ? "🟢 Live" : "⏸️ Paused";
+    ac.classList.toggle("on", !!S.autoLive);
+  }
 }
 
 function initUI() {
   document.getElementById("appMain").innerHTML = `
     <div id="v-feed" class="view on">
+      <div class="status-bar">
+        <div id="trendBanner" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(S.headline)}</div>
+        <div class="aura-pill" id="auraPill">✨ ${S.aura} Aura • ${S.followers} Fans</div>
+      </div>
+
       <div class="sec" style="display:flex;gap:10px;align-items:flex-start">
-        <div class="av" style="width:40px;height:40px">E</div>
+        <div class="av" style="width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent2))">E</div>
         <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-          <textarea id="postIn" class="inp" rows="2" placeholder="Post a thought or pic to Threads..."></textarea>
+          <textarea id="postIn" class="inp" rows="2" placeholder="What's happening?! Post text or a pic... (Your circle will see & react)"></textarea>
           <div id="postImgPrev" style="display:none;position:relative">
-            <img id="postImgEl" class="post-img" style="max-height:180px;margin:0">
+            <img id="postImgEl" class="post-img" style="max-height:200px;margin:0">
             <button class="btn" id="btnClrPostImg" style="position:absolute;top:8px;right:8px;padding:4px 9px">✕</button>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <label class="btn" style="cursor:pointer">
-              📷 Add Photo
-              <input type="file" id="postImgFile" accept="image/*" style="display:none">
-            </label>
-            <button class="btn pri" id="btnPost">Post to Threads</button>
+            <div style="display:flex;gap:6px">
+              <label class="btn" style="cursor:pointer">
+                🖼️ Photo
+                <input type="file" id="postImgFile" accept="image/*" style="display:none">
+              </label>
+              <button class="btn" id="btnDramaEvent" title="Trigger a Status-style viral event">🔥 Stir Drama</button>
+            </div>
+            <button class="btn pri" id="btnPost">Post</button>
           </div>
         </div>
       </div>
@@ -382,17 +508,18 @@ function initUI() {
     </div>
 
     <div id="v-dms" class="view">
-      <div style="padding:12px 16px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)">
-        Tap anyone to DM • Toggle 🧠 Brainstorm inside chat or ask for a pic!
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)">
+        <span style="font-size:12px;color:var(--muted)">Direct Messages • AI remembers your feed & photos</span>
+        <button class="btn pink" onclick="checkIn()">💌 Someone Text Me</button>
       </div>
       <div id="dmList"></div>
     </div>
 
     <div id="v-cast" class="view">
       <div class="sec">
-        <div style="font-weight:700;font-size:16px">Your Circle (13 People)</div>
+        <div style="font-weight:800;font-size:16px">Your Circle (13 Sims)</div>
         <div style="font-size:12.5px;color:var(--muted);margin-top:4px">
-          Upload reference photos for selfies & feed pics, and toggle Flirt Mode anytime.
+          Tap any avatar to view their X profile & relationship level, upload reference photos, or toggle Flirt Mode.
         </div>
       </div>
       <div id="castList" style="padding:14px"></div>
@@ -400,89 +527,118 @@ function initUI() {
 
     <div id="v-set" class="view">
       <div class="sec" style="display:flex;flex-direction:column;gap:12px">
-        <div style="font-weight:700;font-size:15px">1. OpenRouter Key, AI Model & Photo Cost</div>
-        <label style="font-size:12px;color:var(--muted)">API Key (stored only on your iPhone)</label>
+        <div style="font-weight:800;font-size:15px">1. OpenRouter Key & Vision AI Models</div>
+        <label style="font-size:12px;color:var(--muted)">OpenRouter API Key (stored locally on your device)</label>
         <input id="inKey" type="password" class="inp" placeholder="sk-or-v1-...">
 
-        <label style="font-size:12px;color:var(--muted)">AI Model Preset (GPT / Gemini / Claude / Free)</label>
+        <label style="font-size:12px;color:var(--muted)">Chat & Vision Model (Sees your uploaded photos!)</label>
         <select id="inCm" class="inp">
-          <option value="openai/gpt-6.1-terra">GPT-6.1 Terra (Balanced & Natural)</option>
-          <option value="google/gemini-4-hydrogen">Gemini 4 Hydrogen (Fast & Creative)</option>
-          <option value="anthropic/claude-sonnet-5.5">Claude Sonnet 5.5 (Nuanced & Sharp)</option>
-          <option value="anthropic/claude-haiku-5.5">Claude Haiku 5.5 (Ultra-Low Cost)</option>
+          <option value="google/gemini-2.5-flash">Gemini 2.5 Flash (Best Vision, Fast & Cheap)</option>
+          <option value="openai/gpt-4o-mini">GPT-4o Mini (Great Banter + Vision)</option>
+          <option value="anthropic/claude-3.5-sonnet">Claude 3.5 Sonnet (Ultra Realistic Roleplay)</option>
+          <option value="openai/gpt-6.1-terra">GPT-6.1 Terra (Custom Preset)</option>
+          <option value="google/gemini-4-hydrogen">Gemini 4 Hydrogen (Custom Preset)</option>
+          <option value="anthropic/claude-sonnet-5.5">Claude Sonnet 5.5 (Custom Preset)</option>
           <option value="openrouter/free">OpenRouter Free (RM0 Test)</option>
         </select>
 
         <label style="font-size:12px;color:var(--muted)">Custom OpenRouter Model ID (optional override)</label>
-        <input id="inCustomCm" type="text" class="inp" placeholder="e.g. anthropic/claude-sonnet-5.5 or google/gemini-4-hydrogen">
+        <input id="inCustomCm" type="text" class="inp" placeholder="e.g. google/gemini-2.5-pro or x-ai/grok-2-vision-1212">
 
-        <label style="font-size:12px;color:var(--muted)">Photo Model & Resolution</label>
+        <label style="font-size:12px;color:var(--muted)">AI Selfie / Photo Generator Model</label>
         <div style="display:flex;gap:8px">
-          <select id="inIm" class="inp" style="flex:1.4">
+          <select id="inIm" class="inp" style="flex:1.5">
+            <option value="google/gemini-2.5-flash-image-preview">Gemini 2.5 Flash Image (Recommended)</option>
             <option value="google/gemini-nano-banana-3">Nano Banana 3</option>
           </select>
           <select id="inImgSize" class="inp" style="flex:1">
-            <option value="2K">2K (~RM0.23/pic)</option>
-            <option value="1K">1K (~RM0.15/pic)</option>
+            <option value="1K">1K Fast</option>
+            <option value="2K">2K HD</option>
           </select>
         </div>
       </div>
 
       <div class="sec" style="display:flex;flex-direction:column;gap:10px">
-        <div style="font-weight:700;font-size:15px">2. Estimated Usage (RM50 Budget Guide)</div>
+        <div style="font-weight:800;font-size:15px">2. Estimated Usage</div>
         <div id="spendStats" class="stat-grid"></div>
       </div>
 
       <div class="sec" style="display:flex;flex-direction:column;gap:10px">
-        <div style="font-weight:700;font-size:15px">3. Learned Texting Style & Memory</div>
+        <div style="font-weight:800;font-size:15px">3. Learned Texting Style & World Memory</div>
         <label style="font-size:12px;color:var(--muted)">How You Text (auto-adapts as you chat)</label>
         <textarea id="inStyle" class="inp" rows="2"></textarea>
-        <label style="font-size:12px;color:var(--muted)">Circle Memory</label>
+        <label style="font-size:12px;color:var(--muted)">Circle World Memory</label>
         <textarea id="inMem" class="inp" rows="3"></textarea>
       </div>
 
       <div class="sec">
-        <button class="btn" id="btnReset" style="color:#ff6b6b;border-color:#ff6b6b">Reset App Data</button>
+        <button class="btn" id="btnReset" style="color:#ff6b6b;border-color:#ff6b6b">Reset All App Data</button>
       </div>
     </div>
   `;
 
   document.getElementById("appNav").innerHTML = `
-    <button class="nb on" data-t="feed"><span style="font-size:20px">🧵</span>Threads</button>
-    <button class="nb" data-t="dms"><span style="font-size:20px">💬</span>DMs<span id="ubadge" style="position:absolute;top:-2px;right:0;background:var(--accent);color:#fff;font-size:10px;padding:1px 5px;border-radius:99px;display:none"></span></button>
-    <button class="nb" data-t="cast"><span style="font-size:20px">👥</span>Cast</button>
+    <button class="nb on" data-t="feed"><span style="font-size:20px">𝕏</span>Timeline</button>
+    <button class="nb" data-t="dms"><span style="font-size:20px">✉️</span>Messages<span id="ubadge" style="position:absolute;top:-2px;right:4px;background:var(--accent);color:#fff;font-size:10px;padding:1px 5px;border-radius:99px;display:none"></span></button>
+    <button class="nb" data-t="cast"><span style="font-size:20px">👥</span>Circle</button>
     <button class="nb" data-t="set"><span style="font-size:20px">⚙️</span>Settings</button>
   `;
 
   document.getElementById("modal").innerHTML = `
     <header>
       <div style="display:flex;align-items:center;gap:8px;min-width:0">
-        <button class="btn" id="btnBack">← Back</button>
+        <button class="btn" id="btnBack">←</button>
         <div id="chAv"></div>
-        <div style="min-width:0">
-          <div id="chName" style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div style="min-width:0;cursor:pointer" id="chHeaderInfo">
+          <div id="chName" style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
           <div id="chRole" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
         </div>
       </div>
-      <div style="display:flex;gap:6px">
-        <button class="btn" id="btnBrain">🧠 Brainstorm</button>
-        <button class="btn" id="btnAskPic">📸 Pic</button>
+      <div style="display:flex;gap:5px">
+        <button class="btn" id="btnBrain">🧠 Brain</button>
+        <button class="btn" id="btnAskPic">📸 Ask Pic</button>
       </div>
     </header>
     <div id="msgs" class="msgs"></div>
-    <div id="typ" style="display:none;padding:4px 16px;font-size:12px;color:var(--muted)">typing...</div>
+    <div id="typ" style="display:none;padding:4px 16px;font-size:12px;color:var(--accent2)">typing...</div>
     <div class="bar">
-      <input id="chatIn" class="inp" placeholder="Message..." style="border-radius:999px">
-      <button class="btn pri" id="btnSend">Send</button>
+      <div id="dmImgPrev" style="display:none;position:relative;align-self:flex-start">
+        <img id="dmImgEl" style="max-height:110px;border-radius:10px;border:1px solid var(--border)">
+        <button class="btn" id="btnClrDmImg" style="position:absolute;top:4px;right:4px;padding:2px 7px">✕</button>
+      </div>
+      <div class="bar-row">
+        <label class="btn" style="cursor:pointer;padding:8px 10px" title="Send a photo for them to see!">
+          📷
+          <input type="file" id="dmImgFile" accept="image/*" style="display:none">
+        </label>
+        <input id="chatIn" class="inp" placeholder="Start a message..." style="border-radius:999px">
+        <button class="btn pri" id="btnSend">Send</button>
+      </div>
     </div>
+  `;
+
+  document.getElementById("profModal").innerHTML = `
+    <header>
+      <button class="btn" onclick="document.getElementById('profModal').classList.remove('on')">← Back</button>
+      <div style="font-weight:800;font-size:15px" id="profTopName">Profile</div>
+      <div style="width:48px"></div>
+    </header>
+    <div id="profBody" style="flex:1;overflow-y:auto;padding-bottom:40px"></div>
   `;
 
   syncHeaderButtons();
 
   document.querySelectorAll(".nb").forEach(b => { b.onclick = () => go(b.dataset.t); });
   document.getElementById("btnPost").onclick = pubPost;
-  document.getElementById("btnCheckIn").onclick = checkIn;
+  document.getElementById("btnCheckIn").onclick = () => checkIn();
   document.getElementById("btnRefresh").onclick = genFeed;
+  document.getElementById("btnDramaEvent").onclick = triggerDramaEvent;
+  document.getElementById("btnAutoCheck").onclick = () => {
+    S.autoLive = !S.autoLive;
+    save();
+    syncHeaderButtons();
+    toast(S.autoLive ? "🟢 Live Sim ON: Your circle will check on you automatically!" : "⏸️ Live Sim Paused");
+  };
   document.getElementById("btnFeedPicToggle").onclick = () => {
     S.feedPics = !S.feedPics;
     save();
@@ -490,10 +646,11 @@ function initUI() {
     toast(S.feedPics ? "Cast feed photos: ON" : "Cast feed photos: OFF (saves credits)");
   };
 
+  // Feed Image Upload
   document.getElementById("postImgFile").onchange = e => {
     const f = e.target.files?.[0];
     if (!f) return;
-    resizeDataUrl(f, 720, 0.8, url => {
+    resizeDataUrl(f, 800, 0.82, url => {
       draftPostImg = url;
       document.getElementById("postImgEl").src = url;
       document.getElementById("postImgPrev").style.display = "block";
@@ -505,23 +662,41 @@ function initUI() {
     document.getElementById("postImgPrev").style.display = "none";
   };
 
+  // DM Image Upload (So AI can see your photos in chat!)
+  document.getElementById("dmImgFile").onchange = e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    resizeDataUrl(f, 800, 0.82, url => {
+      draftDmImg = url;
+      document.getElementById("dmImgEl").src = url;
+      document.getElementById("dmImgPrev").style.display = "block";
+    });
+  };
+  document.getElementById("btnClrDmImg").onclick = () => {
+    draftDmImg = "";
+    document.getElementById("dmImgFile").value = "";
+    document.getElementById("dmImgPrev").style.display = "none";
+  };
+
   document.getElementById("btnBack").onclick = () => {
     chatId = null;
     activeReply = null;
     document.getElementById("modal").classList.remove("on");
     drawDms();
   };
+  document.getElementById("chHeaderInfo").onclick = () => {
+    if (chatId) openProfile(chatId);
+  };
   document.getElementById("btnBrain").onclick = () => {
     brainMode = !brainMode;
-    const b = document.getElementById("btnBrain");
-    b.classList.toggle("on", brainMode);
+    document.getElementById("btnBrain").classList.toggle("on", brainMode);
     document.getElementById("chatIn").placeholder = brainMode
       ? "Brainstorm an idea, plan, or problem together..."
-      : "Message...";
-    toast(brainMode ? "🧠 Brainstorm Mode ON (longer, structured replies)" : "💬 Casual Texting Mode ON");
+      : "Start a message...";
+    toast(brainMode ? "🧠 Brainstorm Mode ON" : "💬 Casual Texting Mode ON");
   };
   document.getElementById("btnAskPic").onclick = () => {
-    document.getElementById("chatIn").value = "whatchu doing rn? lemme see 👀";
+    document.getElementById("chatIn").value = "whatchu doing rn? send a pic 👀";
     sendMsg(true);
   };
   document.getElementById("btnSend").onclick = () => sendMsg(false);
@@ -535,15 +710,61 @@ function initUI() {
   document.getElementById("inStyle").onchange = e => { S.style = e.target.value; save(); };
   document.getElementById("inMem").onchange = e => { S.mem = e.target.value; save(); };
   document.getElementById("btnReset").onclick = () => {
-    if (confirm("Reset everything?")) { localStorage.removeItem("csim_v5"); location.reload(); }
+    if (confirm("Reset everything?")) {
+      localStorage.removeItem("csim_v6");
+      localStorage.removeItem("csim_v5");
+      indexedDB.deleteDatabase("CircleSimMediaDB");
+      location.reload();
+    }
   };
+}
+
+/* --- Profile Sheet (Status / X style) --- */
+function openProfile(id) {
+  const c = gc(id);
+  document.getElementById("profTopName").textContent = c.name;
+  const userPosts = S.posts.filter(p => p.a === id);
+  const body = document.getElementById("profBody");
+  body.innerHTML = `
+    <div style="height:95px;background:linear-gradient(135deg,rgba(255,77,141,0.35),rgba(29,155,240,0.35));border-bottom:1px solid var(--border)"></div>
+    <div style="padding:0 16px 16px;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:-34px;margin-bottom:10px">
+        ${avHtml(c, 72, false)}
+        <div style="display:flex;gap:8px">
+          <button class="btn pri" onclick="document.getElementById('profModal').classList.remove('on');openChat('${c.id}')">✉️ Message</button>
+          <button class="btn" onclick="checkIn('${c.id}')">⚡ Make ${esc(c.name)} Check On Me</button>
+        </div>
+      </div>
+      <div style="font-weight:800;font-size:18px">${esc(c.name)} <span class="verified">✔</span></div>
+      <div class="handle">${esc(c.handle || "@"+c.id)} • ${esc(c.role)}</div>
+      <div style="margin-top:8px;font-size:14px;line-height:1.4">${esc(c.bio)}</div>
+      <div style="margin-top:10px;display:flex;gap:12px;font-size:12.5px;color:var(--muted)">
+        <span><b style="color:var(--text)">❤️ ${c.aff || 75}%</b> Bond Level</span>
+        <span><b style="color:var(--text)">${c.fl ? "ON 🔥" : "OFF"}</b> Flirt Status</span>
+      </div>
+    </div>
+    <div style="padding:12px 16px;font-weight:700;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border)">Recent Posts</div>
+    <div>${userPosts.length ? userPosts.map(p => renderPostHtml(p)).join("") : `<div style="padding:24px;text-align:center;color:var(--muted)">No timeline posts yet.</div>`}</div>
+  `;
+  document.getElementById("profModal").classList.add("on");
+}
+
+function bumpAffinity(id, amt = 2) {
+  const c = S.cast.find(x => x.id === id);
+  if (c) {
+    c.aff = Math.min(100, Math.max(0, (c.aff || 75) + amt));
+  }
+  S.aura = (S.aura || 1250) + Math.abs(amt) * 5;
+  S.followers = (S.followers || 1420) + Math.floor(Math.random() * 4);
+  const pill = document.getElementById("auraPill");
+  if (pill) pill.textContent = `✨ ${S.aura} Aura • ${S.followers} Fans`;
 }
 
 function drawSpendStats() {
   const el = document.getElementById("spendStats");
   if (!el) return;
   const perPic = S.imgSize === "1K" ? 0.15 : 0.23;
-  const estRm = (S.stats.dms * 0.004) + (S.stats.brains * 0.018) + (S.stats.feeds * (0.01 + (S.feedPics ? perPic : 0))) + (S.stats.pics * perPic);
+  const estRm = (S.stats.dms * 0.004) + (S.stats.brains * 0.018) + (S.stats.feeds * 0.01) + (S.stats.pics * perPic);
   const remRm = Math.max(0, 50 - estRm);
   el.innerHTML = `
     <div class="stat"><div class="stat-k">Est. Spent</div><div class="stat-v">RM ${estRm.toFixed(2)}</div></div>
@@ -556,9 +777,7 @@ function drawSpendStats() {
 function go(t) {
   const tab = String(t || "feed");
   document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
-  document.querySelectorAll(".nb").forEach(b => {
-    b.classList.toggle("on", b.dataset.t === tab);
-  });
+  document.querySelectorAll(".nb").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
   const targetView = document.getElementById("v-" + tab);
   if (targetView) targetView.classList.add("on");
   if (tab === "feed") drawFeed();
@@ -566,10 +785,10 @@ function go(t) {
   if (tab === "cast") drawCast();
   if (tab === "set") {
     document.getElementById("inKey").value = S.key || "";
-    document.getElementById("inCm").value = S.cm || "openai/gpt-6.1-terra";
+    document.getElementById("inCm").value = S.cm || "google/gemini-2.5-flash";
     document.getElementById("inCustomCm").value = S.customCm || "";
-    document.getElementById("inIm").value = S.im || "google/gemini-nano-banana-3";
-    document.getElementById("inImgSize").value = S.imgSize || "2K";
+    document.getElementById("inIm").value = S.im || "google/gemini-2.5-flash-image-preview";
+    document.getElementById("inImgSize").value = S.imgSize || "1K";
     document.getElementById("inStyle").value = S.style || "";
     document.getElementById("inMem").value = S.mem || "";
     drawSpendStats();
@@ -586,57 +805,68 @@ function whoName(a) {
   return a === "emeer" ? "Emeer" : gc(a).name;
 }
 
-function drawFeed() {
-  document.getElementById("feedList").innerHTML = S.posts.map(p => {
-    const c = p.a === "emeer" ? { name: "Emeer (You)", gf: 0, av: "" } : gc(p.a);
-    const bg = c.gf ? '<span class="badge gf">GF 💕</span>' : (c.fl && p.a !== "emeer" ? '<span class="badge fl">Flirty</span>' : "");
-    const reps = (p.rep || []).map(r => {
-      const rName = whoName(r.a);
-      const tag = r.replyTo ? `<span style="color:var(--accent2);font-weight:600"> @${esc(whoName(r.replyTo))}</span>` : "";
-      const replyAction = `<span class="rep-act" onclick="startReply('${p.id}','${r.a}','${esc(rName)}')">↩️ Reply</span>`;
-      return `
-        <div class="rep">
-          <div class="rep-top">
-            <div><b>${esc(rName)}</b>${tag}</div>
-            ${replyAction}
-          </div>
-          <div>${esc(r.txt)}</div>
-        </div>
-      `;
-    }).join("");
-
-    const isReplyingHere = activeReply && activeReply.postId === p.id;
-    const replyLabel = isReplyingHere ? `Replying to ${activeReply.targetName}` : `Reply to ${c.name}'s post`;
-    const replyBoxHtml = isReplyingHere ? `
-      <div class="rep-box">
-        <input id="repInp-${p.id}" class="inp" style="padding:8px 11px;font-size:13px" placeholder="Reply to ${esc(activeReply.targetName)}..." onkeydown="if(event.key==='Enter')submitInlineReply('${p.id}')">
-        <button class="btn pri" onclick="submitInlineReply('${p.id}')">Send</button>
-        <button class="btn" onclick="cancelReply()">✕</button>
-      </div>
-    ` : "";
-
-    const dmBtn = p.a !== "emeer" ? `<span style="cursor:pointer" onclick="openChat('${p.a}')">✉️ DM</span>` : "";
+function renderPostHtml(p) {
+  const c = p.a === "emeer" ? { id: "emeer", name: "Emeer", handle: "@emeer", gf: 0, av: "" } : gc(p.a);
+  const bg = c.gf ? '<span class="badge gf">GF 💕</span>' : (c.fl && p.a !== "emeer" ? '<span class="badge fl">❤️ ' + (c.aff || 75) + '%</span>' : "");
+  const reps = (p.rep || []).map(r => {
+    const rName = whoName(r.a);
+    const tag = r.replyTo ? `<span style="color:var(--accent2);font-weight:600"> @${esc(whoName(r.replyTo))}</span>` : "";
     return `
-      <div class="post">
-        ${avHtml(c, 40)}
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:6px">
-            <b style="font-size:14px">${esc(c.name)}</b>${bg}
-            <span style="color:var(--muted);font-size:12px;margin-left:auto">${esc(p.t)}</span>
-          </div>
-          ${p.txt ? `<div style="font-size:14.5px;line-height:1.45;margin:6px 0 6px;white-space:pre-wrap">${esc(p.txt)}</div>` : ""}
-          ${p.img ? `<img src="${p.img}" class="post-img" alt="Threads photo">` : ""}
-          <div style="display:flex;gap:16px;color:var(--muted);font-size:12.5px;margin-top:4px">
-            <span style="cursor:pointer" onclick="lkPost('${p.id}')">♡ ${p.lk}</span>
-            <span style="cursor:pointer" onclick="startReply('${p.id}','${p.a}','${esc(c.name)}')">💬 ${esc(replyLabel)}</span>
-            ${dmBtn}
-          </div>
-          ${replyBoxHtml}
-          ${reps ? `<div class="rep-list">${reps}</div>` : ""}
+      <div class="rep">
+        <div class="rep-top">
+          <div onclick="openProfile('${r.a}')" style="cursor:pointer"><b>${esc(rName)}</b> <span class="handle">@${esc(r.a)}</span>${tag}</div>
+          <span class="rep-act" onclick="startReply('${p.id}','${r.a}','${esc(rName)}')">↩️ Reply</span>
         </div>
+        <div>${esc(r.txt)}</div>
       </div>
     `;
   }).join("");
+
+  const isReplyingHere = activeReply && activeReply.postId === p.id;
+  const replyBoxHtml = isReplyingHere ? `
+    <div class="rep-box">
+      <input id="repInp-${p.id}" class="inp" style="padding:8px 11px;font-size:13px" placeholder="Post your reply to ${esc(activeReply.targetName)}..." onkeydown="if(event.key==='Enter')submitInlineReply('${p.id}')">
+      <button class="btn pri" onclick="submitInlineReply('${p.id}')">Reply</button>
+      <button class="btn" onclick="cancelReply()">✕</button>
+    </div>
+  ` : "";
+
+  const imgSrc = MediaDB.get(p.img);
+  const repCount = (p.rep || []).length;
+  const rtCount = p.rt || 1;
+  const vwCount = p.vw || (p.lk * 7 + 12);
+
+  return `
+    <div class="post">
+      ${avHtml(c, 42)}
+      <div style="flex:1;min-width:0">
+        <div class="post-hdr">
+          <b style="font-size:14.5px;cursor:pointer" onclick="openProfile('${c.id}')">${esc(c.name)}</b>
+          <span class="verified">✔</span>
+          <span class="handle">${esc(c.handle || "@"+c.id)}</span>
+          ${bg}
+          <span style="color:var(--muted);font-size:12px;margin-left:auto">${esc(p.t)}</span>
+        </div>
+        ${p.txt ? `<div class="post-txt">${esc(p.txt)}</div>` : ""}
+        ${imgSrc ? `<img src="${imgSrc}" class="post-img" alt="Post image">` : ""}
+        <div class="x-actions">
+          <span class="x-act" onclick="startReply('${p.id}','${p.a}','${esc(c.name)}')">💬 ${repCount}</span>
+          <span class="x-act ${p.reposted ? 'reposted' : ''}" onclick="rtPost('${p.id}')">🔁 ${rtCount}</span>
+          <span class="x-act ${p.liked ? 'liked' : ''}" onclick="lkPost('${p.id}')">${p.liked ? '❤️' : '♡'} ${p.lk}</span>
+          <span class="x-act">📊 ${vwCount}</span>
+          ${p.a !== "emeer" ? `<span class="x-act" onclick="openChat('${p.a}')">✉️</span>` : ""}
+        </div>
+        ${replyBoxHtml}
+        ${reps ? `<div class="rep-list">${reps}</div>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+function drawFeed() {
+  const tb = document.getElementById("trendBanner");
+  if (tb) tb.textContent = S.headline || "🔥 Trending in your Circle";
+  document.getElementById("feedList").innerHTML = S.posts.map(p => renderPostHtml(p)).join("");
   drawBadge();
 }
 
@@ -670,6 +900,7 @@ async function submitInlineReply(postId) {
     replyTo: targetId !== p.a ? targetId : null,
     txt
   });
+  bumpAffinity(targetId, 3);
   activeReply = null;
   save();
   drawFeed();
@@ -680,21 +911,41 @@ async function submitInlineReply(postId) {
 
 function lkPost(id) {
   const p = S.posts.find(x => x.id === id);
-  if (p) { p.lk++; save(); drawFeed(); }
+  if (p) {
+    p.liked = !p.liked;
+    p.lk += p.liked ? 1 : -1;
+    bumpAffinity(p.a, 1);
+    save(); drawFeed();
+  }
 }
 
+function rtPost(id) {
+  const p = S.posts.find(x => x.id === id);
+  if (p) {
+    p.reposted = !p.reposted;
+    p.rt = (p.rt || 1) + (p.reposted ? 1 : -1);
+    bumpAffinity(p.a, 2);
+    save(); drawFeed();
+  }
+}
+
+/* --- Posting to X Timeline (Supports Real Vision!) --- */
 async function pubPost() {
   const inp = document.getElementById("postIn");
   const txt = inp.value.trim();
   if (!txt && !draftPostImg) return;
   if (txt) recordUserStyle(txt);
+
+  const imgRef = draftPostImg ? MediaDB.put("post_" + Date.now(), draftPostImg) : "";
+  const rawImgForVision = draftPostImg;
+
   const p = {
     id: String(Date.now()),
     a: "emeer",
     t: "Just now",
     txt,
-    img: draftPostImg || "",
-    lk: 1,
+    img: imgRef,
+    lk: 1, rt: 0, vw: 12,
     rep: []
   };
   S.posts.unshift(p);
@@ -702,85 +953,144 @@ async function pubPost() {
   draftPostImg = "";
   document.getElementById("postImgFile").value = "";
   document.getElementById("postImgPrev").style.display = "none";
+  bumpAffinity("claire", 2);
   save();
   drawFeed();
-  if (!S.key) { toast("Add your OpenRouter key in Settings so your circle replies!"); return; }
-  await reactPost(p, txt || "[posted a photo]", "emeer");
+  if (!S.key) { toast("Add your OpenRouter key in Settings so your circle reacts!"); return; }
+  toast("👀 Your circle is looking at your post...");
+  await reactPost(p, txt || "[posted a photo]", "emeer", rawImgForVision);
 }
 
-async function reactPost(p, latest, targetId = "emeer") {
-  const cs = S.cast.map(c => `${c.id}(${c.name},${c.role},flirt=${c.fl}):${c.bio}`).join("\n");
-  const pr = `Simulate Threads comment replies for Emeer.\n${styleContextBlock()}\nMemory: ${S.mem}\nCast:\n${cs}\nPost by ${p.a}: "${p.txt || "[photo]"}"\nEmeer just commented (directed at ${targetId}): "${latest}"\nReturn ONLY JSON array of 2-3 short natural replies from cast members (include claire, sarah, julia, or amir): [{"a":"claire","replyTo":"emeer","txt":"..."}]`;
+async function reactPost(p, latest, targetId = "emeer", visionDataUrl = "") {
+  const cs = S.cast.map(c => `${c.id}(${c.name},${c.role},flirt=${c.fl},bond=${c.aff}%):${c.bio}`).join("\n");
+  const imgData = visionDataUrl || MediaDB.get(p.img);
+  const hasPhoto = Boolean(imgData);
+
+  const pr = `Simulate realistic X (Twitter) replies & reactions from Emeer's circle.\n${styleContextBlock()}\nMemory: ${S.mem}\nCast:\n${cs}\nPost by @${p.a}: "${p.txt || ""}" ${hasPhoto ? "(Look closely at the attached image and comment specifically on what is inside the photo!)" : ""}\nLatest comment/post (directed at ${targetId}): "${latest}"\nReturn ONLY JSON object: {"headline":"Short spicy status update about Emeer's post","dmFrom":"optional cast id (like claire or sarah) who gets triggered/excited enough to also slide into Emeer's DMs about this post, or empty string","dmText":"what they DM Emeer about this post","replies":[{"a":"claire","replyTo":"emeer","txt":"..."},{"a":"sarah","replyTo":"emeer","txt":"..."},{"a":"amir","replyTo":"emeer","txt":"..."}]}`;
+
+  const userContent = hasPhoto
+    ? [{ type: "text", text: pr }, { type: "image_url", image_url: { url: imgData } }]
+    : pr;
+
   try {
-    const raw = await aiText([{ role: "user", content: pr }], 320, "dms");
-    const arr = parseJsonLoose(raw);
+    const raw = await aiText([{ role: "user", content: userContent }], 450, "dms");
+    const parsed = parseJsonLoose(raw);
+    const arr = Array.isArray(parsed) ? parsed : (parsed.replies || []);
+    if (parsed.headline) S.headline = "🔥 " + parsed.headline;
+
     let added = 0;
-    if (Array.isArray(arr)) {
-      arr.forEach((r, idx) => {
-        if (r && r.a && r.txt) {
-          p.rep.push({
-            id: String(Date.now() + idx),
-            a: String(r.a).toLowerCase(),
-            replyTo: r.replyTo || null,
-            txt: String(r.txt)
-          });
-          added += 1;
-        }
-      });
-    }
-    if (!added) {
-      p.rep.push({
-        id: String(Date.now() + 9),
-        a: targetId !== "emeer" ? targetId : "claire",
-        replyTo: "emeer",
-        txt: "sayang 👀"
-      });
-    }
-    p.lk += Math.floor(Math.random() * 5) + 3;
+    arr.forEach((r, idx) => {
+      if (r && r.a && r.txt) {
+        p.rep.push({
+          id: String(Date.now() + idx),
+          a: String(r.a).toLowerCase().replace("@", ""),
+          replyTo: r.replyTo || null,
+          txt: String(r.txt)
+        });
+        added += 1;
+      }
+    });
+
+    p.lk += Math.floor(Math.random() * 9) + 4;
+    p.vw = (p.vw || 20) + Math.floor(Math.random() * 80) + 30;
     save();
     drawFeed();
+
+    // Human-like follow-up: Someone slides into DMs about your post!
+    if (parsed.dmFrom && parsed.dmText) {
+      const dmId = String(parsed.dmFrom).toLowerCase().replace("@", "");
+      const sender = gc(dmId);
+      if (sender && S.cast.some(x => x.id === dmId)) {
+        setTimeout(() => {
+          if (!S.dms[dmId]) S.dms[dmId] = [];
+          S.dms[dmId].push({ s: "ai", txt: parsed.dmText, t: now() });
+          if (chatId !== dmId) S.unr[dmId] = 1;
+          save();
+          drawBadge();
+          if (chatId === dmId) drawMsgs();
+          else toast(`💌 ${sender.name} DMed you about your post: "${parsed.dmText}"`, () => openChat(dmId));
+        }, 2200);
+      }
+    }
   } catch (e) {
     p.rep.push({
       id: String(Date.now() + 8),
       a: targetId !== "emeer" ? targetId : "claire",
       replyTo: "emeer",
-      txt: "seen 👀"
+      txt: "wait i just saw this 👀💕"
     });
-    p.lk += 2;
     save();
     drawFeed();
-    toast("Feed reply note: " + e.message);
+    toast("Note: " + e.message);
+  }
+}
+
+async function triggerDramaEvent() {
+  if (!S.key) { toast("Add your OpenRouter key in Settings first!"); go("set"); return; }
+  toast("🔥 Stirring up timeline drama...");
+  const cs = S.cast.map(c => `${c.id}(${c.name},${c.role},flirt=${c.fl}):${c.bio}`).join("\n");
+  const pr = `Create a fun, dramatic "Status Sim" viral moment on Emeer's X timeline! (e.g. Sarah or Julia sub-tweeting flirting with Emeer, Claire getting playfully territorial, or Amir exposing late-night group chat tea).\n${styleContextBlock()}\nCast:\n${cs}\nReturn ONLY JSON: {"headline":"Breaking circle tea headline","post":{"a":"julia","txt":"subtweet about Emeer...","rep":[{"a":"claire","txt":"..."},{"a":"sarah","txt":"..."},{"a":"amir","txt":"..."}]}}`;
+  try {
+    const raw = await aiText([{ role: "user", content: pr }], 480, "feeds");
+    const data = parseJsonLoose(raw);
+    if (data.headline) S.headline = "🚨 " + data.headline;
+    if (data.post) {
+      S.posts.unshift({
+        id: String(Date.now()),
+        a: data.post.a || "julia",
+        t: "Just now",
+        txt: data.post.txt,
+        img: "",
+        lk: Math.floor(Math.random() * 35) + 15,
+        rt: Math.floor(Math.random() * 8) + 2,
+        vw: Math.floor(Math.random() * 250) + 90,
+        rep: (data.post.rep || []).map((r, j) => ({
+          id: String(Date.now() + j),
+          a: r.a,
+          replyTo: null,
+          txt: r.txt
+        }))
+      });
+    }
+    save();
+    drawFeed();
+    toast("🔥 New timeline drama dropped!");
+  } catch (e) {
+    toast("Drama gen error: " + e.message);
   }
 }
 
 async function genFeed() {
   if (!S.key) { toast("Paste your OpenRouter key in Settings first!"); go("set"); return; }
-  toast("Refreshing Threads...");
+  toast("Refreshing X Timeline...");
   const cs = S.cast.map(c => `${c.id}(${c.name},${c.role},flirt=${c.fl}):${c.bio}`).join("\n");
   const picHint = S.feedPics
-    ? `Include "photoPrompt" (a short candid visual scene like fresh pink nails, iced matcha, late-night mamak, or car dashboard) on ONLY ONE of the 3 posts, and "" on the other 2.`
+    ? `Include "photoPrompt" (a short candid visual scene like fresh pink nails, iced matcha, late-night mamak, or selfie) on ONLY ONE of the 3 posts, and "" on the other 2.`
     : `Set "photoPrompt": "" on all 3 posts.`;
-  const pr = `Generate 3 fresh realistic Threads posts (rants, cravings, daily moments, shade) from Emeer's circle with 1-2 short replies each.\n${styleContextBlock()}\nMemory: ${S.mem}\nCast:\n${cs}\n${picHint}\nReturn ONLY JSON array: [{"a":"sarah","txt":"fresh set finally done 💅✨","photoPrompt":"close-up aesthetic photo of glossy pink manicured nails holding an iced drink","rep":[{"a":"claire","txt":"so cute!!"}]}]`;
+  const pr = `Generate 3 fresh realistic X/Twitter posts from Emeer's circle (1 should mention or check up on @emeer directly!) with 1-2 short replies each.\n${styleContextBlock()}\nMemory: ${S.mem}\nCast:\n${cs}\n${picHint}\nReturn ONLY JSON array: [{"a":"sarah","txt":"fresh set finally done 💅✨ @emeer rate it 1-10","photoPrompt":"close-up aesthetic photo of glossy pink manicured nails holding an iced drink","rep":[{"a":"claire","txt":"cuteee"}]}]`;
   try {
-    const raw = await aiText([{ role: "user", content: pr }], 560, "feeds");
+    const raw = await aiText([{ role: "user", content: pr }], 600, "feeds");
     const items = parseJsonLoose(raw).reverse();
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
-      let imgUrl = "";
+      let imgRef = "";
       if (S.feedPics && it.photoPrompt && String(it.photoPrompt).trim()) {
         const poster = gc(it.a);
-        imgUrl = (await aiImg(poster, String(it.photoPrompt).trim(), false)) || "";
+        const rawImg = await aiImg(poster, String(it.photoPrompt).trim(), false);
+        if (rawImg) imgRef = MediaDB.put("feed_" + Date.now() + "_" + i, rawImg);
       }
       S.posts.unshift({
         id: String(Date.now() + i),
-        a: it.a,
+        a: String(it.a).toLowerCase().replace("@", ""),
         t: "Just now",
         txt: it.txt,
-        img: imgUrl,
-        lk: Math.floor(Math.random() * 18) + 4,
+        img: imgRef,
+        lk: Math.floor(Math.random() * 24) + 5,
+        rt: Math.floor(Math.random() * 4) + 1,
+        vw: Math.floor(Math.random() * 140) + 40,
         rep: (it.rep || []).map((r, j) => ({
           id: String(Date.now() + i * 10 + j),
-          a: r.a,
+          a: String(r.a).toLowerCase().replace("@", ""),
           replyTo: r.replyTo || null,
           txt: r.txt
         }))
@@ -788,6 +1098,7 @@ async function genFeed() {
     }
     save();
     drawFeed();
+    toast("✨ Timeline updated!");
   } catch (e) { toast("Feed error: " + e.message); }
 }
 
@@ -795,17 +1106,17 @@ function drawDms() {
   document.getElementById("dmList").innerHTML = S.cast.map(c => {
     const ms = S.dms[c.id] || [];
     const last = ms[ms.length - 1];
-    const prev = last ? (last.img ? "📸 Sent a photo" : last.txt) : "Tap to message...";
-    const bg = c.gf ? '<span class="badge gf">GF</span>' : (c.fl ? '<span class="badge fl">Flirt ON</span>' : "");
+    const prev = last ? (last.img ? "📸 Sent a photo" : last.txt) : "Tap to start chatting...";
+    const bg = c.gf ? '<span class="badge gf">GF 💕</span>' : (c.fl ? '<span class="badge fl">❤️ ' + (c.aff || 75) + '%</span>' : "");
     return `
       <div class="row" onclick="openChat('${c.id}')">
-        ${avHtml(c, 48)}
+        ${avHtml(c, 48, false)}
         <div style="flex:1;min-width:0">
-          <div style="display:flex;justify-content:space-between">
-            <div><b>${esc(c.name)}</b> ${bg}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><b>${esc(c.name)}</b> <span class="handle">${esc(c.handle)}</span> ${bg}</div>
             <span style="font-size:11px;color:var(--muted)">${last ? last.t : ""}</span>
           </div>
-          <div style="color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(prev)}</div>
+          <div style="color:${S.unr[c.id] ? 'var(--text)' : 'var(--muted)'};font-weight:${S.unr[c.id] ? '700' : '400'};font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${esc(prev)}</div>
         </div>
         ${S.unr[c.id] ? '<div class="dot"></div>' : ""}
       </div>
@@ -819,18 +1130,19 @@ function openChat(id) {
   S.unr[id] = 0;
   save(); drawBadge();
   const c = gc(id);
-  document.getElementById("chName").textContent = c.name;
-  document.getElementById("chRole").textContent = c.role + (c.fl ? " • Flirt ON" : "");
-  document.getElementById("chAv").innerHTML = avHtml(c, 36);
+  document.getElementById("chName").textContent = `${c.name} (${c.aff || 75}% ❤️)`;
+  document.getElementById("chRole").textContent = c.handle + " • " + c.role;
+  document.getElementById("chAv").innerHTML = avHtml(c, 36, false);
   document.getElementById("modal").classList.add("on");
   drawMsgs();
 }
 
 function drawMsgs() {
   const box = document.getElementById("msgs");
-  box.innerHTML = (S.dms[chatId] || []).map(m =>
-    `<div class="m ${m.s}">${m.txt ? `<div style="white-space:pre-wrap">${esc(m.txt)}</div>` : ""}${m.img ? `<img src="${m.img}">` : ""}</div>`
-  ).join("");
+  box.innerHTML = (S.dms[chatId] || []).map(m => {
+    const imgSrc = MediaDB.get(m.img);
+    return `<div class="m ${m.s}">${m.txt ? `<div style="white-space:pre-wrap">${esc(m.txt)}</div>` : ""}${imgSrc ? `<img src="${imgSrc}">` : ""}</div>`;
+  }).join("");
   box.scrollTop = box.scrollHeight;
 }
 
@@ -839,16 +1151,25 @@ async function sendMsg(forcePic = false) {
   if (!S.key) { toast("Add your OpenRouter key in Settings first!"); return; }
   const inp = document.getElementById("chatIn");
   const txt = inp.value.trim();
-  if (!txt) return;
+  if (!txt && !draftDmImg) return;
   inp.value = "";
-  recordUserStyle(txt);
+  if (txt) recordUserStyle(txt);
+
+  const imgRef = draftDmImg ? MediaDB.put("dm_u_" + Date.now(), draftDmImg) : "";
+  const userSentVisionUrl = draftDmImg;
+
+  draftDmImg = "";
+  document.getElementById("dmImgFile").value = "";
+  document.getElementById("dmImgPrev").style.display = "none";
+
   if (!S.dms[chatId]) S.dms[chatId] = [];
-  S.dms[chatId].push({ s: "user", txt, t: now() });
+  S.dms[chatId].push({ s: "user", txt, img: imgRef, t: now() });
+  bumpAffinity(chatId, 2);
   save(); drawMsgs();
-  await replyDm(chatId, false, forcePic);
+  await replyDm(chatId, false, forcePic, userSentVisionUrl);
 }
 
-async function replyDm(id, pro, forcePic = false) {
+async function replyDm(id, pro, forcePic = false, userVisionUrl = "") {
   const c = gc(id);
   const typ = document.getElementById("typ");
   const isBrain = chatId === id && brainMode;
@@ -857,10 +1178,24 @@ async function replyDm(id, pro, forcePic = false) {
     typ.style.display = "block";
   }
 
-  const hist = (S.dms[id] || []).slice(-10).map(m => ({
-    role: m.s === "user" ? "user" : "assistant",
-    content: String(m.txt || "[sent a photo]").slice(0, 600)
-  }));
+  const rawHist = (S.dms[id] || []).slice(-10);
+  const hist = rawHist.map((m, idx) => {
+    const isLast = idx === rawHist.length - 1;
+    const mImg = isLast && userVisionUrl ? userVisionUrl : MediaDB.get(m.img);
+    if (m.s === "user" && mImg && isLast) {
+      return {
+        role: "user",
+        content: [
+          { type: "text", text: m.txt || "Look at this photo I just sent you! React specifically to what you see in it." },
+          { type: "image_url", image_url: { url: mImg } }
+        ]
+      };
+    }
+    return {
+      role: m.s === "user" ? "user" : "assistant",
+      content: String(m.txt || (m.img ? "[sent a photo]" : "")).slice(0, 600)
+    };
+  });
 
   const flRule = c.gf
     ? `You are Emeer's girlfriend. Be warm, bold, affectionate, and playfully clingy/possessive. Nicknames: ${c.nick}.`
@@ -869,21 +1204,26 @@ async function replyDm(id, pro, forcePic = false) {
       : `Flirt Mode OFF: genuine, loyal friend to Emeer. Nicknames: ${c.nick}.`);
 
   const proNote = pro
-    ? "PROACTIVE DM: Emeer hasn't replied in a while! Message him first naturally. If you are Claire, act playfully yandere like 'you dont reply me? okay. i will come and find you. just be ready darling'."
+    ? `PROACTIVE HUMAN CHECK-IN: Emeer hasn't texted in a while! Check up on him like a real human friend/partner. Reference the time of day (${now()}) or something from his recent X timeline posts! If you are Claire, act playfully yandere/clingy like 'you dont reply me? okay. i will come and find you. just be ready darling' or ask what he's doing.`
     : "";
 
   const modeRules = isBrain
-    ? `BRAINSTORM MODE ON: Stay in character as ${c.name}, but give a thoughtful, structured, practical brainstorm reply (bullet points or clear steps when helpful). Do NOT split into tiny chat bubbles.`
-    : `CASUAL CHAT MODE: Always write a text reply! Reply naturally like a real person texting—usually 1 single message, or at most 2 short bubbles separated by ' || '. Do NOT force a nickname into every message.`;
+    ? `BRAINSTORM MODE ON: Stay in character as ${c.name}, but give a thoughtful, structured, practical brainstorm reply.`
+    : `CASUAL CHAT MODE: Reply naturally like a real human texting on iMessage/X—1 or 2 short bubbles separated by ' || '. React to what Emeer posted on the X feed or any photo he sent!`;
 
   const picRule = (forcePic || pro)
-    ? `You may append [SEND_PHOTO: candid realistic photo description of ${c.name}] at the end.`
-    : `Do NOT include [SEND_PHOTO] unless Emeer explicitly asks for a photo.`;
+    ? `You may append [SEND_PHOTO: candid realistic smartphone photo description of ${c.name}] at the end.`
+    : `If Emeer asks to see you or asks for a photo/selfie, append [SEND_PHOTO: candid realistic smartphone photo description of ${c.name}] at the end.`;
 
-  const sys = `You are ${c.name} (${c.role}) texting Emeer.\nLook: ${c.look}\nBio: ${c.bio}\nPersona: ${c.dm}\n${flRule}\n${styleContextBlock()}\nMemory: ${S.mem}\n${proNote}\n${modeRules}\n${picRule}`;
+  const sys = `You are ${c.name} (${c.handle}, ${c.role}) texting Emeer.\nLook: ${c.look}\nBio: ${c.bio}\nPersona: ${c.dm}\n${flRule}\n${styleContextBlock()}\nMemory: ${S.mem}\n${proNote}\n${modeRules}\n${picRule}`;
+
+  const messagesPayload = [{ role: "system", content: sys }, ...hist];
+  if (pro) {
+    messagesPayload.push({ role: "user", content: "[SYSTEM: Send a proactive check-in text to Emeer right now.]" });
+  }
 
   try {
-    const raw = await aiText([{ role: "system", content: sys }, ...hist], isBrain ? 1100 : 280, isBrain ? "brains" : "dms");
+    const raw = await aiText(messagesPayload, isBrain ? 1000 : 280, isBrain ? "brains" : "dms");
     let txt = String(raw || ""), pPrompt = null;
     const pm = txt.match(/\[SEND_PHOTO:\s*([^\]]+)\]/i);
     if (pm) { pPrompt = pm[1].trim(); txt = txt.replace(pm[0], "").trim(); }
@@ -893,20 +1233,25 @@ async function replyDm(id, pro, forcePic = false) {
       : txt.split("||").map(x => x.trim()).filter(Boolean);
 
     if (!bubs.length) {
-      bubs = [pPrompt ? "look 👀" : (c.gf ? "hey sayang 💕" : "yo 👀")];
+      bubs = [pPrompt ? "look 👀" : (c.gf ? "hey sayang, checking on u 💕" : "yo emeer u good? 👀")];
     }
 
+    if (!S.dms[id]) S.dms[id] = [];
     bubs.forEach(b => S.dms[id].push({ s: "ai", txt: b, t: now() }));
     if (chatId !== id) S.unr[id] = 1;
     save();
     if (chatId === id) drawMsgs();
-    else { drawDms(); toast(`💬 ${c.name}: ${bubs[0]}`); }
+    else {
+      drawDms();
+      toast(`💬 ${c.name}: "${bubs[0]}" (Tap to reply)`, () => openChat(id));
+    }
 
     if (pPrompt) {
-      if (chatId === id) { typ.textContent = `${c.name} is taking a ${S.imgSize} photo...`; typ.style.display = "block"; }
-      const img = await aiImg(c, pPrompt, true);
-      if (img) {
-        S.dms[id].push({ s: "ai", txt: "", img, t: now() });
+      if (chatId === id) { typ.textContent = `${c.name} is taking a photo...`; typ.style.display = "block"; }
+      const rawImg = await aiImg(c, pPrompt, true);
+      if (rawImg) {
+        const imgRef = MediaDB.put("dm_ai_" + Date.now(), rawImg);
+        S.dms[id].push({ s: "ai", txt: "", img: imgRef, t: now() });
         save();
         if (chatId === id) drawMsgs();
       }
@@ -920,14 +1265,28 @@ async function replyDm(id, pro, forcePic = false) {
   }
 }
 
-async function checkIn() {
+async function checkIn(specificId = null) {
   if (!S.key) { toast("Add your OpenRouter key in Settings first!"); go("set"); return; }
-  const gs = S.cast.filter(c => c.g === "F");
-  const pool = [gs[0], gs[0], gs[1], gs[2], ...gs];
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  toast(`⚡ ${pick.name} is texting you...`);
-  await replyDm(pick.id, true, true);
+  let pick = specificId ? gc(specificId) : null;
+  if (!pick) {
+    const gs = S.cast.filter(c => c.g === "F");
+    const pool = [gs[0], gs[0], gs[1], gs[2], ...S.cast];
+    pick = pool[Math.floor(Math.random() * pool.length)];
+  }
+  toast(`⚡ ${pick.name} is checking in on you...`);
+  await replyDm(pick.id, true, false);
 }
+
+/* --- Autonomous Human-Like Background Check-In Timer --- */
+setInterval(() => {
+  if (!S.autoLive || !S.key || document.hidden) return;
+  const idleSec = (Date.now() - lastActivityTime) / 1000;
+  // If user has been quiet for ~75 seconds, someone checks on them via DM or timeline
+  if (idleSec > 75 && Math.random() < 0.45) {
+    lastActivityTime = Date.now();
+    checkIn();
+  }
+}, 25000);
 
 async function learnStyleAndMem(id) {
   const userMsgs = S.samples.slice(-12).join(" | ");
@@ -935,7 +1294,7 @@ async function learnStyleAndMem(id) {
   try {
     const u = await aiText([{
       role: "user",
-      content: `Analyze Emeer's texting style and update memory. Return ONLY JSON: {"style":"under 35 words describing how Emeer texts","mem":"under 55 words of key facts/slang"}.\nEmeer's recent texts: ${userMsgs}\nCurrent style: ${S.style}\nCurrent mem: ${S.mem}\nRecent chat:\n${rec}`
+      content: `Analyze Emeer's texting style and update memory. Return ONLY JSON: {"style":"under 35 words describing how Emeer texts","mem":"under 55 words of key facts/slang/current mood"}.\nEmeer's recent texts: ${userMsgs}\nCurrent style: ${S.style}\nCurrent mem: ${S.mem}\nRecent chat:\n${rec}`
     }], 180, "dms");
     const parsed = parseJsonLoose(u);
     if (parsed?.style && parsed.style.length > 5) S.style = parsed.style.trim();
@@ -944,18 +1303,31 @@ async function learnStyleAndMem(id) {
   } catch (e) {}
 }
 
-async function aiText(messages, max_tokens = 280, statKey = "dms") {
-  const r = await fetchWithTimeout(OR_ENDPOINT, {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + S.key,
-      "Content-Type": "application/json",
-      "HTTP-Referer": location.href,
-      "X-Title": "CircleSim"
-    },
-    body: JSON.stringify({ model: activeChatModel(), messages, max_tokens, temperature: 0.9 })
-  }, 25000);
-  const d = await r.json();
+async function aiText(messages, max_tokens = 320, statKey = "dms") {
+  const tryCall = async (modelId) => {
+    const r = await fetchWithTimeout(OR_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + S.key,
+        "Content-Type": "application/json",
+        "HTTP-Referer": location.href,
+        "X-Title": "CircleSim X"
+      },
+      body: JSON.stringify({ model: modelId, messages, max_tokens, temperature: 0.88 })
+    }, 30000);
+    const d = await r.json();
+    return { r, d };
+  };
+
+  let primary = activeChatModel();
+  let { r, d } = await tryCall(primary);
+
+  // Automatic fallback if a custom/preset model ID is unavailable on OpenRouter
+  if (!r.ok && primary !== "google/gemini-2.5-flash") {
+    const fb = await tryCall("google/gemini-2.5-flash");
+    if (fb.r.ok) { r = fb.r; d = fb.d; }
+  }
+
   if (!r.ok) throw new Error(d.error?.message || `HTTP ${r.status}`);
   if (statKey && S.stats[statKey] !== undefined) {
     S.stats[statKey] += 1;
@@ -967,9 +1339,6 @@ async function aiText(messages, max_tokens = 280, statKey = "dms") {
   if (Array.isArray(content)) {
     const joined = content.map(p => p.text || "").join(" ").trim();
     if (joined) return joined;
-  }
-  if (choice?.finish_reason === "content_filter") {
-    throw new Error("Blocked by model safety filter—try switching model in Settings");
   }
   return "";
 }
@@ -996,24 +1365,25 @@ function extractImageUrl(d) {
 }
 
 async function aiImg(c, scene, includeRefAv = true) {
+  const refUrl = MediaDB.get(c.av);
   const attempt = async (useRef) => {
     const parts = [{ type: "text", text: `Candid realistic smartphone photo for ${c.name} (${c.look}). Scene: ${scene}. Natural lighting.` }];
-    if (useRef && c.av) parts.push({ type: "image_url", image_url: { url: c.av } });
+    if (useRef && refUrl) parts.push({ type: "image_url", image_url: { url: refUrl } });
     const r = await fetchWithTimeout(OR_ENDPOINT, {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + S.key,
         "Content-Type": "application/json",
         "HTTP-Referer": location.href,
-        "X-Title": "CircleSim"
+        "X-Title": "CircleSim X"
       },
       body: JSON.stringify({
-        model: S.im || "google/gemini-nano-banana-3",
+        model: S.im || "google/gemini-2.5-flash-image-preview",
         messages: [{ role: "user", content: parts }],
         modalities: ["image", "text"],
-        image_config: { image_size: S.imgSize || "2K" }
+        image_config: { image_size: S.imgSize || "1K" }
       })
-    }, 35000);
+    }, 38000);
     const d = await r.json();
     if (!r.ok) throw new Error(d.error?.message || `Photo HTTP ${r.status}`);
     return extractImageUrl(d);
@@ -1021,7 +1391,7 @@ async function aiImg(c, scene, includeRefAv = true) {
 
   try {
     let outUrl = await attempt(includeRefAv);
-    if (!outUrl && includeRefAv && c.av) {
+    if (!outUrl && includeRefAv && refUrl) {
       outUrl = await attempt(false);
     }
     if (outUrl) {
@@ -1029,9 +1399,8 @@ async function aiImg(c, scene, includeRefAv = true) {
       save();
       return outUrl;
     }
-    toast("Photo model returned no image.");
   } catch (e) {
-    toast("Photo error: " + e.message);
+    toast("Photo note: " + e.message);
   }
   return null;
 }
@@ -1040,17 +1409,17 @@ function drawCast() {
   document.getElementById("castList").innerHTML = S.cast.map((c, i) => {
     const fl = !c.gf
       ? `<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span>Flirt Mode</span><input type="checkbox" ${c.fl ? "checked" : ""} onchange="tglFl(${i},this.checked)" style="width:40px;height:22px;accent-color:var(--accent)"></div>`
-      : '<div style="font-size:12px;color:#ff7aa8">Main Girlfriend (Spicy & Yandere ON)</div>';
+      : '<div style="font-size:12px;color:#ff7aa8;font-weight:700">Main Girlfriend (Possessive & Loyal 💕)</div>';
     return `
       <div class="card">
         <div style="display:flex;align-items:center;gap:12px">
-          ${avHtml(c, 50)}
-          <div style="flex:1">
-            <div style="font-weight:700;font-size:15px">${esc(c.name)}${c.gf ? " 💕" : ""}</div>
-            <div style="font-size:12px;color:var(--muted)">${esc(c.role)}</div>
+          ${avHtml(c, 52)}
+          <div style="flex:1;cursor:pointer" onclick="openProfile('${c.id}')">
+            <div style="font-weight:800;font-size:15px">${esc(c.name)} <span class="handle">${esc(c.handle)}</span></div>
+            <div style="font-size:12px;color:var(--muted)">${esc(c.role)} • ❤️ ${c.aff || 75}% Bond</div>
           </div>
           <label class="btn" style="cursor:pointer">
-            📷 Photo
+            📷 Ref Pic
             <input type="file" accept="image/*" style="display:none" onchange="upPic(${i},event)">
           </label>
         </div>
@@ -1070,20 +1439,23 @@ function tglFl(i, v) {
 function upPic(i, ev) {
   const f = ev.target.files?.[0];
   if (!f) return;
-  resizeDataUrl(f, 512, 0.82, url => {
-    S.cast[i].av = url;
+  resizeDataUrl(f, 512, 0.84, url => {
+    S.cast[i].av = MediaDB.put("av_" + S.cast[i].id, url);
     save();
     drawCast();
-    toast(`Saved ${S.cast[i].name}'s photo!`);
+    toast(`Saved ${S.cast[i].name}'s reference photo!`);
   });
 }
 
-try {
-  initUI();
-  drawFeed();
-} catch (e) {
-  toast("Startup error: " + e.message);
-}
+(async function boot() {
+  try {
+    await MediaDB.init();
+    initUI();
+    drawFeed();
+  } catch (e) {
+    toast("Startup error: " + e.message);
+  }
+})();
 </script>
 </body>
 </html>
